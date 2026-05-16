@@ -18,10 +18,14 @@ class DatabaseSeeder extends Seeder
         $this->call(RoleSeeder::class);
         $this->call(CourierSeeder::class);
 
-        $user = User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-        $user->assignRole('super_admin');
+        $admin = User::updateOrCreate(
+            ['email' => 'admin@dentallink.co'],
+            [
+                'name' => 'Admin',
+                'email_verified_at' => now(),
+                'password' => 'password',
+            ]
+        );
+        $admin->syncRoles(['super_admin']);
     }
 }

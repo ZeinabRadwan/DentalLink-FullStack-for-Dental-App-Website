@@ -516,18 +516,9 @@
     }
     .store-home-banner__image {
         width: 100%;
-        height: 14rem;
+        height: 32rem;
         object-fit: cover;
         display: block;
-    }
-    @media (min-width: 640px) {
-        .store-home-banner__image { height: 18rem; }
-    }
-    @media (min-width: 768px) {
-        .store-home-banner__image { height: 22rem; }
-    }
-    @media (min-width: 1024px) {
-        .store-home-banner__image { height: 26rem; }
     }
     .store-home-banner__shade {
         position: absolute;
@@ -798,36 +789,52 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     var bannerEl = document.querySelector('.store-banner-swiper');
-    if (bannerEl) {
-        var label = document.getElementById('store-banner-active-label');
-        new Swiper(bannerEl, {
-            loop: true,
-            speed: HOME_SWIPER_SPEED,
-            autoplay: { delay: 6000, disableOnInteraction: false },
-            pagination: {
-                el: '.store-home-banner__dots',
-                clickable: true
-            },
-            navigation: {
-                nextEl: '.store-home-banner__nav--next',
-                prevEl: '.store-home-banner__nav--prev'
-            },
-            on: {
-                init: function () { updateBannerLabel(this, label); },
-                slideChange: function () { updateBannerLabel(this, label); }
-            }
-        });
+    if (!bannerEl || typeof Swiper === 'undefined') {
+        return;
+    }
 
-        function updateBannerLabel(instance, labelEl) {
-            if (!labelEl) return;
-            var slide = instance.slides[instance.activeIndex];
-            if (!slide) {
-                slide = bannerEl.querySelector('.swiper-slide-active');
+    var homeRoot = document.querySelector('.store-home');
+    var speedRaw = homeRoot && getComputedStyle(homeRoot).getPropertyValue('--home-swiper-speed');
+    var speed = parseInt(speedRaw, 10) || 500;
+    var slideCount = bannerEl.querySelectorAll('.swiper-wrapper > .swiper-slide').length;
+    var canLoop = slideCount > 1;
+    var bannerSection = bannerEl.closest('.store-home-banner');
+    var label = document.getElementById('store-banner-active-label');
+
+    new Swiper(bannerEl, {
+        loop: canLoop,
+        speed: speed,
+        autoplay: canLoop
+            ? { delay: 6000, disableOnInteraction: false }
+            : false,
+        pagination: bannerSection
+            ? {
+                el: bannerSection.querySelector('.store-home-banner__dots'),
+                clickable: true,
             }
-            if (!slide) return;
-            var title = slide.getAttribute('data-banner-title');
-            if (title) labelEl.textContent = title;
-        }
+            : undefined,
+        navigation: bannerSection
+            ? {
+                nextEl: bannerSection.querySelector('.store-home-banner__nav--next'),
+                prevEl: bannerSection.querySelector('.store-home-banner__nav--prev'),
+            }
+            : undefined,
+        on: {
+            init: function () {
+                updateBannerLabel(label);
+            },
+            slideChange: function () {
+                updateBannerLabel(label);
+            },
+        },
+    });
+
+    function updateBannerLabel(labelEl) {
+        if (!labelEl) return;
+        var slide = bannerEl.querySelector('.swiper-slide-active');
+        if (!slide) return;
+        var title = slide.getAttribute('data-banner-title');
+        if (title) labelEl.textContent = title;
     }
 });
 </script>
