@@ -65,21 +65,27 @@ $commands = [
 foreach ($commands as $command) {
     logMessage("Running: {$command}");
 
+    $result = [];
+    $exitCode = 0;
+
     exec(
         'export HOME=/home/dentalink && export COMPOSER_HOME=/home/dentalink/.composer && ' . $command . ' 2>&1',
         $result,
         $exitCode
     );
 
-    $output[] = ">>> {$command}";
-    $output = array_merge($output, $result);
-    $output[] = "Exit Code: {$exitCode}";
-    $output[] = str_repeat('-', 60);
-
-    $result = [];
+    file_put_contents(
+        $repo . '/deploy.log',
+        ">>> {$command}\n" .
+        implode("\n", $result) .
+        "\nExit Code: {$exitCode}\n" .
+        str_repeat('-', 60) . "\n",
+        FILE_APPEND
+    );
 
     if ($exitCode !== 0) {
-        logMessage("Command failed: {$command}");
+        http_response_code(500);
+        exit("Deployment failed while running: {$command}");
     }
 }
 
