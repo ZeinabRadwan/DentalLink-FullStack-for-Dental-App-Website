@@ -29,6 +29,7 @@ class FooterController extends BaseAdminController
     {
         $validated = $request->validate([
             'tagline' => ['nullable', 'string', 'max:255'],
+            'quote' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
             'email' => ['nullable', 'string', 'max:255'],
             'address' => ['nullable', 'string', 'max:500'],

@@ -58,12 +58,12 @@
                         <p class="store-nav-dropdown-email">{{ $user->email }}</p>
                     </div>
                 </div>
-                <a href="{{ route('account.profile') }}" class="block px-4 py-2 text-sm" role="menuitem">Profile</a>
-                <a href="{{ route('account.orders') }}" class="block px-4 py-2 text-sm" role="menuitem">Orders</a>
-                <a href="{{ route('account.reviews') }}" class="block px-4 py-2 text-sm" role="menuitem">Reviews</a>
+                <a href="{{ route('account.profile') }}" class="block px-4 py-2 text-sm" role="menuitem">{{ __('Profile') }}</a>
+                <a href="{{ route('account.orders') }}" class="block px-4 py-2 text-sm" role="menuitem">{{ __('Orders') }}</a>
+                <a href="{{ route('account.reviews') }}" class="block px-4 py-2 text-sm" role="menuitem">{{ __('Reviews') }}</a>
                     <form method="POST" action="{{ route('logout') }}" class="store-nav-dropdown-logout">
                     @csrf
-                    <button type="submit" class="block w-full text-left px-4 py-2 text-sm" role="menuitem">Logout</button>
+                    <button type="submit" class="block w-full text-left px-4 py-2 text-sm" role="menuitem">{{ __('Logout') }}</button>
                 </form>
             </div>
         </div>

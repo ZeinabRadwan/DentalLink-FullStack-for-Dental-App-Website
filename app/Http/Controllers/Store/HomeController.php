@@ -23,7 +23,7 @@ class HomeController extends Controller
         $featured = Product::query()
             ->where('is_active', true)
             ->where('is_featured', true)
-            ->with(['category:id,name,slug', 'media'])
+            ->with(['category:id,name,slug', 'brand:id,name,slug', 'media'])
             ->orderBy('sort_order')
             ->limit(8)
             ->get();

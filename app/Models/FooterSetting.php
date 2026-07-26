@@ -8,6 +8,7 @@ class FooterSetting extends Model
 {
     protected $fillable = [
         'tagline',
+        'quote',
         'phone',
         'email',
         'address',
@@ -38,6 +39,7 @@ class FooterSetting extends Model
     {
         return [
             'tagline' => 'Forging Connections in Precision Dentistry',
+            'quote' => 'Perfectly in Sync',
             'phone' => '+1-800-DENTAL-K',
             'email' => 'support@dentallink.co',
             'address' => '123 Precision Way, BioCity',

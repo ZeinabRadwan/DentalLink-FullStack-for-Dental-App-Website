@@ -15,6 +15,7 @@ class Branch extends Model
         'address',
         'city',
         'phone',
+        'whatsapp',
         'email',
         'hours',
         'map_url',

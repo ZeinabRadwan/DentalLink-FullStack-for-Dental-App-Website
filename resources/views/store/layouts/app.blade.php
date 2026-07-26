@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" @class(['is-rtl' => app()->getLocale() === 'ar'])>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Shop' }} | {{ config('app.name') }}</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=dm-sans:400,500,600,700|sora:500,600,700|ibm-plex-sans-arabic:400,500,600,700" rel="stylesheet">
     @if (file_exists(public_path('build/manifest.json')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else
@@ -14,17 +14,31 @@
     @endif
     <style>
         :root {
-            --store-radius-sm: 0.375rem;
-            --store-radius-md: 0.625rem;
-            --store-radius-lg: 0.75rem;
-            --store-ease: cubic-bezier(0.4, 0, 0.2, 1);
-            --store-duration: 0.2s;
-            --store-hover-lift: -2px;
-            --store-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-            --store-hover-ring: rgba(153, 0, 17, 0.12);
-            --store-brand: #990011;
-            --store-brand-dark: #7a000e;
+            --store-radius-sm: 0.75rem;
+            --store-radius-md: 1.25rem;
+            --store-radius-lg: 1.5rem;
+            --store-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --store-duration: 0.35s;
+            --store-hover-lift: -4px;
+            --store-hover-shadow: 0 18px 48px rgba(30, 30, 30, 0.08);
+            --store-hover-ring: rgba(200, 16, 46, 0.12);
+            --store-brand: #C8102E;
+            --store-brand-dark: #9E0C24;
+            --store-ink: #1E1E1E;
+            --store-muted: #6B7280;
+            --store-surface: #FFFFFF;
+            --store-medical: #F7F8FA;
+            --store-silver: #ECECEC;
             --store-nav-blur: blur(22px) saturate(1.75);
+            --store-font: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+            --store-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+        }
+        html.is-rtl {
+            --store-font: 'IBM Plex Sans Arabic', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+            --store-display: 'IBM Plex Sans Arabic', 'Sora', ui-sans-serif, system-ui, sans-serif;
+        }
+        html.is-rtl body {
+            font-family: var(--store-font);
         }
         .store-layout {
             min-height: 100vh;
@@ -34,14 +48,11 @@
         }
         .store-layout--home {
             --store-home-bg: #ffffff;
-            --store-home-bg-warm: #fff8f7;
-            background-color: var(--store-home-bg);
+            background-color: var(--store-medical);
             background-image:
-                radial-gradient(ellipse 110% 75% at 50% -18%, rgba(153, 0, 17, 0.055), transparent 52%),
-                radial-gradient(ellipse 55% 42% at 100% 8%, rgba(255, 236, 238, 0.7), transparent 50%),
-                radial-gradient(ellipse 48% 40% at 0% 72%, rgba(153, 0, 17, 0.028), transparent 48%),
-                radial-gradient(ellipse 85% 55% at 50% 108%, rgba(255, 248, 248, 0.9), transparent 58%),
-                linear-gradient(180deg, #ffffff 0%, #fffefe 42%, var(--store-home-bg-warm) 100%);
+                radial-gradient(ellipse 90% 60% at 50% -10%, rgba(200, 16, 46, 0.04), transparent 55%),
+                radial-gradient(ellipse 50% 40% at 100% 20%, rgba(236, 236, 236, 0.7), transparent 50%),
+                linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 48%, #FFFFFF 100%);
             background-attachment: fixed;
         }
         .store-layout--home::before {
@@ -501,13 +512,14 @@
         .store-navbar.is-scrolled {
             background: linear-gradient(
                 135deg,
-                rgba(255, 255, 255, 0.94) 0%,
-                rgba(255, 255, 255, 0.88) 100%
+                rgba(255, 255, 255, 0.82) 0%,
+                rgba(247, 248, 250, 0.78) 100%
             );
+            backdrop-filter: blur(24px) saturate(1.8);
+            -webkit-backdrop-filter: blur(24px) saturate(1.8);
             box-shadow:
-                0 16px 52px rgba(0, 0, 0, 0.11),
-                0 4px 16px rgba(153, 0, 17, 0.06),
-                0 0 0 1px rgba(255, 255, 255, 0.55);
+                0 16px 48px rgba(30, 30, 30, 0.08),
+                0 0 0 1px rgba(236, 236, 236, 0.9);
         }
         .store-nav-actions {
             display: inline-flex;
@@ -533,10 +545,44 @@
             display: inline-flex;
             align-items: center;
             align-self: center;
-            gap: 1rem;
+            gap: 0.75rem;
             padding: 0.1875rem;
             box-sizing: border-box;
             min-height: 2.5rem;
+        }
+        .store-locale-toggle {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(236, 236, 236, 0.95);
+            box-shadow: 0 4px 14px rgba(30, 30, 30, 0.04);
+            margin-inline-end: 0.25rem;
+            flex-shrink: 0;
+        }
+        .store-locale-toggle__btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2.1rem;
+            height: 1.85rem;
+            padding: 0 0.55rem;
+            border-radius: 9999px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #6B7280;
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .store-locale-toggle__btn:hover {
+            color: #1E1E1E;
+        }
+        .store-locale-toggle__btn.is-active {
+            background: #C8102E;
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(200, 16, 46, 0.28);
         }
         @media (min-width: 640px) {
             .store-nav-tools {
@@ -714,19 +760,11 @@
             position: relative;
             overflow: hidden;
             border-radius: 0;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.88) 0%,
-                rgba(255, 255, 255, 0.72) 48%,
-                rgba(255, 252, 252, 0.78) 100%
-            );
-            backdrop-filter: var(--store-nav-blur);
-            -webkit-backdrop-filter: var(--store-nav-blur);
-            border: none;
-            box-shadow:
-                0 12px 44px rgba(0, 0, 0, 0.06),
-                0 2px 10px rgba(153, 0, 17, 0.03),
-                0 0 0 1px rgba(255, 255, 255, 0.5);
+            background: #F7F8FA;
+            border-top: 1px solid #ECECEC;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }
         .store-footer-panel__shine {
             position: absolute;
@@ -791,9 +829,23 @@
             max-width: 14rem;
             margin: 0 auto;
         }
+        .store-footer-quote {
+            margin: 0.35rem auto 0;
+            max-width: 16rem;
+            font-family: var(--store-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1E1E1E;
+            line-height: 1.35;
+        }
         @media (min-width: 1024px) {
             .store-footer-tagline {
                 margin: 0;
+            }
+            .store-footer-quote {
+                margin-left: 0;
+                margin-right: 0;
             }
         }
         .store-footer-grid {
@@ -1485,13 +1537,13 @@
     @stack('styles')
 </head>
 <body
-    class="store-layout antialiased text-slate-800 {{ request()->routeIs('home') ? 'store-layout--home' : '' }}"
-    style="font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;"
+    class="store-layout antialiased {{ request()->routeIs('home') ? 'store-layout--home' : '' }}"
+    style="font-family: var(--store-font); color: var(--store-ink);"
     data-wishlist-ids='@json($wishlistProductIds ?? [])'
     data-login-url="{{ route('login') }}"
     @auth data-wishlist-toggle-url="{{ route('wishlist.toggle') }}" @endauth
 >
-    <header class="store-navbar-shell">
+    <header class="store-navbar-shell" id="store-navbar-shell">
         <div class="store-navbar-container">
             <a href="{{ route('home') }}" class="store-nav-brand">
                 <img src="{{ ($headerSettings ?? null)?->logoUrl() ?? asset('images/logo.png') }}" alt="{{ config('app.name') }}">
@@ -1511,11 +1563,11 @@
                                     ? $navLink->isActiveRoute()
                                     : (bool) ($navLink->isActiveRoute ?? false);
                             @endphp
-                            <a href="{{ $navHref }}" class="store-nav-link {{ $navActive ? 'is-active' : '' }}">{{ $navLink->label }}</a>
+                            <a href="{{ $navHref }}" class="store-nav-link {{ $navActive ? 'is-active' : '' }}">{{ __($navLink->label) }}</a>
                         @empty
-                            <a href="{{ route('home') }}" class="store-nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a>
-                            <a href="{{ route('products.index') }}" class="store-nav-link {{ request()->routeIs('products.*') ? 'is-active' : '' }}">Products</a>
-                            <a href="{{ route('offers.index') }}" class="store-nav-link {{ request()->routeIs('offers.*') ? 'is-active' : '' }}">Offers</a>
+                            <a href="{{ route('home') }}" class="store-nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}">{{ __('Home') }}</a>
+                            <a href="{{ route('products.index') }}" class="store-nav-link {{ request()->routeIs('products.*') ? 'is-active' : '' }}">{{ __('Products') }}</a>
+                            <a href="{{ route('offers.index') }}" class="store-nav-link {{ request()->routeIs('offers.*') ? 'is-active' : '' }}">{{ __('Offers') }}</a>
                         @endforelse
                     </div>
                 </nav>
@@ -1524,13 +1576,26 @@
                     @endif
                 </div>
                 <div class="store-nav-tools">
+                    @php $currentLocale = app()->getLocale(); @endphp
+                    <div class="store-locale-toggle" role="group" aria-label="{{ __('Language') }}">
+                        <a href="{{ route('locale.switch', 'en') }}"
+                           class="store-locale-toggle__btn {{ $currentLocale === 'en' ? 'is-active' : '' }}"
+                           hreflang="en"
+                           lang="en"
+                           @if($currentLocale === 'en') aria-current="true" @endif>EN</a>
+                        <a href="{{ route('locale.switch', 'ar') }}"
+                           class="store-locale-toggle__btn {{ $currentLocale === 'ar' ? 'is-active' : '' }}"
+                           hreflang="ar"
+                           lang="ar"
+                           @if($currentLocale === 'ar') aria-current="true" @endif>AR</a>
+                    </div>
                     <div class="store-nav-actions store-nav-glass-group">
                         @include('store.partials.nav-actions')
                     </div>
                     @guest
                         <div class="store-nav-auth-links store-nav-glass-group">
-                            <a href="{{ route('login') }}" class="store-nav-link hidden sm:inline-flex">Login</a>
-                            <a href="{{ route('register') }}" class="store-nav-cta hidden sm:inline-flex">Register</a>
+                            <a href="{{ route('login') }}" class="store-nav-link hidden sm:inline-flex">{{ __('Login') }}</a>
+                            <a href="{{ route('register') }}" class="store-nav-cta hidden sm:inline-flex">{{ __('Register') }}</a>
                         </div>
                     @endguest
                 </div>

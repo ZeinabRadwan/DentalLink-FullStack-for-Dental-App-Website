@@ -45,6 +45,21 @@
             <input type="file" name="avatar" accept="image/*" class="w-full">
             @error('avatar')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
         </div>
+        @if($testimonial->company_logo)
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Current company logo</label>
+                <img src="{{ asset($testimonial->company_logo) }}" alt="" class="h-12 w-auto object-contain rounded border bg-white p-1">
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700 mt-2">
+                    <input type="checkbox" name="remove_company_logo" value="1" class="rounded border-slate-300">
+                    Remove company logo
+                </label>
+            </div>
+        @endif
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Replace company logo (optional)</label>
+            <input type="file" name="company_logo" accept="image/*" class="w-full">
+            @error('company_logo')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
             <select name="status" class="w-full rounded border border-slate-300 px-3 py-2">

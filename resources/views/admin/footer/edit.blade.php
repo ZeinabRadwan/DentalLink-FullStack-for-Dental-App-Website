@@ -19,6 +19,11 @@
             <input type="text" name="tagline" value="{{ old('tagline', $settings->tagline) }}" class="w-full rounded border border-slate-300 px-3 py-2">
             @error('tagline')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
         </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Quote</label>
+            <input type="text" name="quote" value="{{ old('quote', $settings->quote) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Perfectly in Sync">
+            @error('quote')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
         <div class="grid sm:grid-cols-2 gap-4">
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Phone</label>

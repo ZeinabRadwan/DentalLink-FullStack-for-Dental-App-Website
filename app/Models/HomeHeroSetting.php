@@ -18,11 +18,17 @@ class HomeHeroSetting extends Model
         'secondary_cta_text',
         'secondary_cta_url',
         'background_image',
+        'side_image',
         'use_banner_as_background',
         'show_stats',
+        'stat1_value',
         'stat1_label',
+        'stat2_value',
         'stat2_label',
+        'stat3_value',
         'stat3_label',
+        'stat4_value',
+        'stat4_label',
     ];
 
     protected function casts(): array
@@ -46,19 +52,25 @@ class HomeHeroSetting extends Model
     {
         return [
             'is_active' => true,
-            'eyebrow' => 'Precision dentistry, delivered',
-            'title' => 'Welcome to {{app_name}}',
-            'description' => 'Clinical-grade supplies, curated categories, and fast ordering — built for modern dental practices.',
-            'primary_cta_text' => 'Shop products',
+            'eyebrow' => 'Dental Link',
+            'title' => 'Everything Your Clinic Needs In Perfect Sync',
+            'description' => 'Official Distributor of Premium Dental Brands',
+            'primary_cta_text' => 'Explore Products',
             'primary_cta_url' => '/products',
-            'secondary_cta_text' => 'View offers',
-            'secondary_cta_url' => '/offers',
+            'secondary_cta_text' => 'Our Brands',
+            'secondary_cta_url' => '/partners',
             'background_image' => null,
+            'side_image' => null,
             'use_banner_as_background' => false,
             'show_stats' => true,
-            'stat1_label' => 'Categories',
-            'stat2_label' => 'Featured picks',
-            'stat3_label' => 'Products listed',
+            'stat1_value' => '5+',
+            'stat1_label' => 'Official Brands',
+            'stat2_value' => '5000+',
+            'stat2_label' => 'Happy Dentists',
+            'stat3_value' => '10000+',
+            'stat3_label' => 'Orders Delivered',
+            'stat4_value' => '24h',
+            'stat4_label' => 'Fast Delivery',
         ];
     }
 
@@ -95,5 +107,10 @@ class HomeHeroSetting extends Model
         }
 
         return null;
+    }
+
+    public function sideImageUrl(): ?string
+    {
+        return $this->side_image ? asset($this->side_image) : null;
     }
 }

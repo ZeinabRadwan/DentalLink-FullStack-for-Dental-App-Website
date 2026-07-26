@@ -85,25 +85,63 @@
             Use first active banner as background when no custom image is set
         </label>
 
+        <h2 class="text-lg font-semibold text-slate-800 border-b border-slate-200 pb-2 pt-2">Side image</h2>
+
+        @if($hero->side_image)
+            <div class="flex items-start gap-4">
+                <img src="{{ asset($hero->side_image) }}" alt="Hero side" class="h-24 w-auto rounded border border-slate-200 object-cover">
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+                    <input type="checkbox" name="remove_side_image" value="1" class="rounded border-slate-300">
+                    Remove side image
+                </label>
+            </div>
+        @endif
+
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Side image (optional)</label>
+            <input type="file" name="side_image" accept="image/*" class="w-full text-sm text-slate-600">
+            @error('side_image')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
+
         <h2 class="text-lg font-semibold text-slate-800 border-b border-slate-200 pb-2 pt-2">Stats row</h2>
 
         <label class="inline-flex items-center gap-2 text-sm text-slate-700 mb-2">
             <input type="checkbox" name="show_stats" value="1" {{ old('show_stats', $hero->show_stats) ? 'checked' : '' }} class="rounded border-slate-300">
-            Show stats (values are calculated live from the catalog)
+            Show stats row (display values are edited below)
         </label>
 
-        <div class="grid sm:grid-cols-3 gap-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Stat 1 value</label>
+                <input type="text" name="stat1_value" value="{{ old('stat1_value', $hero->stat1_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="5+">
+            </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Stat 1 label</label>
-                <input type="text" name="stat1_label" value="{{ old('stat1_label', $hero->stat1_label) }}" class="w-full rounded border border-slate-300 px-3 py-2">
+                <input type="text" name="stat1_label" value="{{ old('stat1_label', $hero->stat1_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Official Brands">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Stat 2 value</label>
+                <input type="text" name="stat2_value" value="{{ old('stat2_value', $hero->stat2_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="5000+">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Stat 2 label</label>
-                <input type="text" name="stat2_label" value="{{ old('stat2_label', $hero->stat2_label) }}" class="w-full rounded border border-slate-300 px-3 py-2">
+                <input type="text" name="stat2_label" value="{{ old('stat2_label', $hero->stat2_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Happy Dentists">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Stat 3 value</label>
+                <input type="text" name="stat3_value" value="{{ old('stat3_value', $hero->stat3_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="10000+">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Stat 3 label</label>
-                <input type="text" name="stat3_label" value="{{ old('stat3_label', $hero->stat3_label) }}" class="w-full rounded border border-slate-300 px-3 py-2">
+                <input type="text" name="stat3_label" value="{{ old('stat3_label', $hero->stat3_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Orders Delivered">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Stat 4 value</label>
+                <input type="text" name="stat4_value" value="{{ old('stat4_value', $hero->stat4_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="24h">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Stat 4 label</label>
+                <input type="text" name="stat4_label" value="{{ old('stat4_label', $hero->stat4_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Fast Delivery">
             </div>
         </div>
 

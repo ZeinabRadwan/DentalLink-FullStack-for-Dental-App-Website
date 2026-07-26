@@ -71,7 +71,11 @@ class AppServiceProvider extends ServiceProvider
                 $headerNavLinks = collect([
                     (object) ['label' => 'Home', 'resolvedUrl' => route('home'), 'isActiveRoute' => request()->routeIs('home')],
                     (object) ['label' => 'Products', 'resolvedUrl' => route('products.index'), 'isActiveRoute' => request()->routeIs('products.*')],
+                    (object) ['label' => 'Brands', 'resolvedUrl' => route('partners.index'), 'isActiveRoute' => request()->routeIs('partners.*')],
                     (object) ['label' => 'Offers', 'resolvedUrl' => route('offers.index'), 'isActiveRoute' => request()->routeIs('offers.*')],
+                    (object) ['label' => 'Events', 'resolvedUrl' => url('/#events'), 'isActiveRoute' => false],
+                    (object) ['label' => 'Reviews', 'resolvedUrl' => url('/#reviews'), 'isActiveRoute' => false],
+                    (object) ['label' => 'About Us', 'resolvedUrl' => url('/#why-dental-link'), 'isActiveRoute' => false],
                 ]);
             }
             $view->with('headerSettings', $headerSettings);

@@ -16,11 +16,31 @@ class HeaderController extends BaseAdminController
         return public_path('images/header');
     }
 
+    /**
+     * Default storefront nav links for an empty header.
+     *
+     * @return list<array{label: string, url: string, route_is: ?string, sort_order: int}>
+     */
+    public static function defaultLinks(): array
+    {
+        return [
+            ['label' => 'Home', 'url' => '/', 'route_is' => 'home', 'sort_order' => 0],
+            ['label' => 'Products', 'url' => '/products', 'route_is' => 'products.*', 'sort_order' => 1],
+            ['label' => 'Brands', 'url' => '/partners', 'route_is' => 'partners.*', 'sort_order' => 2],
+            ['label' => 'Offers', 'url' => '/offers', 'route_is' => 'offers.*', 'sort_order' => 3],
+            ['label' => 'Events', 'url' => '/#events', 'route_is' => null, 'sort_order' => 4],
+            ['label' => 'Reviews', 'url' => '/#reviews', 'route_is' => null, 'sort_order' => 5],
+            ['label' => 'About Us', 'url' => '/#why-dental-link', 'route_is' => null, 'sort_order' => 6],
+        ];
+    }
+
     public function edit(): View
     {
         $header = HeaderSetting::current();
         $links = HeaderNavLink::ordered()->get();
 
+        // Only seed when empty — do not auto-wipe or replace an existing short set
+        // (e.g. previous Home/Products/Offers seed with count < 5).
         if ($links->isEmpty()) {
             $this->seedDefaultLinks();
             $links = HeaderNavLink::ordered()->get();
@@ -134,13 +154,7 @@ class HeaderController extends BaseAdminController
 
     protected function seedDefaultLinks(): void
     {
-        $defaults = [
-            ['label' => 'Home', 'url' => '/', 'route_is' => 'home', 'sort_order' => 0],
-            ['label' => 'Products', 'url' => '/products', 'route_is' => 'products.*', 'sort_order' => 1],
-            ['label' => 'Offers', 'url' => '/offers', 'route_is' => 'offers.*', 'sort_order' => 2],
-        ];
-
-        foreach ($defaults as $link) {
+        foreach (static::defaultLinks() as $link) {
             HeaderNavLink::create([
                 ...$link,
                 'status' => HeaderNavLink::STATUS_ACTIVE,

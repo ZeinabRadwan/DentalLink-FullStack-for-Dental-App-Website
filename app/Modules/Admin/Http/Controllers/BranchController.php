@@ -91,6 +91,7 @@ class BranchController extends BaseAdminController
             'address' => ['nullable', 'string', 'max:500'],
             'city' => ['nullable', 'string', 'max:120'],
             'phone' => ['nullable', 'string', 'max:80'],
+            'whatsapp' => ['nullable', 'string', 'max:80'],
             'email' => ['nullable', 'email', 'max:255'],
             'hours' => ['nullable', 'string', 'max:255'],
             'map_url' => ['nullable', 'string', 'max:1000'],

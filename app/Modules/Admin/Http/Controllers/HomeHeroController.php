@@ -40,11 +40,18 @@ class HomeHeroController extends BaseAdminController
             'secondary_cta_url' => ['nullable', 'string', 'max:500'],
             'use_banner_as_background' => ['nullable', 'boolean'],
             'show_stats' => ['nullable', 'boolean'],
+            'stat1_value' => ['nullable', 'string', 'max:40'],
             'stat1_label' => ['nullable', 'string', 'max:80'],
+            'stat2_value' => ['nullable', 'string', 'max:40'],
             'stat2_label' => ['nullable', 'string', 'max:80'],
+            'stat3_value' => ['nullable', 'string', 'max:40'],
             'stat3_label' => ['nullable', 'string', 'max:80'],
+            'stat4_value' => ['nullable', 'string', 'max:40'],
+            'stat4_label' => ['nullable', 'string', 'max:80'],
             'background_image' => ['nullable', 'image', 'max:5120'],
             'remove_background_image' => ['nullable', 'boolean'],
+            'side_image' => ['nullable', 'image', 'max:5120'],
+            'remove_side_image' => ['nullable', 'boolean'],
         ]);
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -75,7 +82,31 @@ class HomeHeroController extends BaseAdminController
             unset($validated['background_image']);
         }
 
-        unset($validated['remove_background_image']);
+        if ($request->boolean('remove_side_image') && $hero->side_image) {
+            $path = public_path($hero->side_image);
+            if (File::isFile($path)) {
+                File::delete($path);
+            }
+            $validated['side_image'] = null;
+        } elseif ($request->hasFile('side_image')) {
+            $dir = $this->heroImagePath();
+            if (! File::isDirectory($dir)) {
+                File::makeDirectory($dir, 0755, true);
+            }
+            if ($hero->side_image) {
+                $old = public_path($hero->side_image);
+                if (File::isFile($old)) {
+                    File::delete($old);
+                }
+            }
+            $filename = time().'_side_'.preg_replace('/[^a-zA-Z0-9._-]/', '_', $request->file('side_image')->getClientOriginalName());
+            $request->file('side_image')->move($dir, $filename);
+            $validated['side_image'] = 'images/home-hero/'.$filename;
+        } else {
+            unset($validated['side_image']);
+        }
+
+        unset($validated['remove_background_image'], $validated['remove_side_image']);
 
         $hero->update($validated);
 

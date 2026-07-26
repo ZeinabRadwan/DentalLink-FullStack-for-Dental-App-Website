@@ -26,6 +26,11 @@
             @error('phone')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
         </div>
         <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">WhatsApp</label>
+            <input type="text" name="whatsapp" value="{{ old('whatsapp') }}" placeholder="+961..." class="w-full rounded border border-slate-300 px-3 py-2">
+            @error('whatsapp')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
+        <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
             <input type="email" name="email" value="{{ old('email') }}" class="w-full rounded border border-slate-300 px-3 py-2">
             @error('email')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror

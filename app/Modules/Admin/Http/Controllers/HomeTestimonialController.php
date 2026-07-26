@@ -92,8 +92,10 @@ class HomeTestimonialController extends BaseAdminController
             'body' => ['required', 'string', 'max:5000'],
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'avatar' => ['nullable', 'image', 'max:2048'],
+            'company_logo' => ['nullable', 'image', 'max:2048'],
             'status' => ['required', 'in:active,inactive'],
             'remove_avatar' => ['nullable', 'boolean'],
+            'remove_company_logo' => ['nullable', 'boolean'],
         ]);
 
         if ($request->boolean('remove_avatar') && $testimonial?->avatar) {
@@ -120,7 +122,31 @@ class HomeTestimonialController extends BaseAdminController
             unset($validated['avatar']);
         }
 
-        unset($validated['remove_avatar']);
+        if ($request->boolean('remove_company_logo') && $testimonial?->company_logo) {
+            $path = public_path($testimonial->company_logo);
+            if (File::isFile($path)) {
+                File::delete($path);
+            }
+            $validated['company_logo'] = null;
+        } elseif ($request->hasFile('company_logo')) {
+            $dir = $this->avatarPath();
+            if (! File::isDirectory($dir)) {
+                File::makeDirectory($dir, 0755, true);
+            }
+            if ($testimonial?->company_logo) {
+                $old = public_path($testimonial->company_logo);
+                if (File::isFile($old)) {
+                    File::delete($old);
+                }
+            }
+            $filename = time().'_logo_'.preg_replace('/[^a-zA-Z0-9._-]/', '_', $request->file('company_logo')->getClientOriginalName());
+            $request->file('company_logo')->move($dir, $filename);
+            $validated['company_logo'] = 'images/home-testimonials/'.$filename;
+        } else {
+            unset($validated['company_logo']);
+        }
+
+        unset($validated['remove_avatar'], $validated['remove_company_logo']);
 
         return $validated;
     }

@@ -16,6 +16,7 @@ class HomeTestimonial extends Model
         'body',
         'rating',
         'avatar',
+        'company_logo',
         'status',
         'sort_order',
     ];

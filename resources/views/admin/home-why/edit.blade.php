@@ -10,7 +10,7 @@
         <div class="mb-4 p-3 rounded bg-green-100 text-green-800">{{ session('status') }}</div>
     @endif
 
-    <form action="{{ route('admin.home-why.settings.update') }}" method="POST" class="bg-white rounded-lg shadow p-6 max-w-3xl space-y-5 mb-8">
+    <form action="{{ route('admin.home-why.settings.update') }}" method="POST" enctype="multipart/form-data" class="bg-white rounded-lg shadow p-6 max-w-3xl space-y-5 mb-8">
         @csrf
         @method('PUT')
 
@@ -37,6 +37,84 @@
             <label class="block text-sm font-medium text-slate-700 mb-1">Description</label>
             <textarea name="description" rows="3" class="w-full rounded border border-slate-300 px-3 py-2">{{ old('description', $why->description) }}</textarea>
             @error('description')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
+
+        <h2 class="text-lg font-semibold text-slate-800 border-b border-slate-200 pb-2 pt-2">Side image</h2>
+
+        @if($why->side_image)
+            <div class="flex items-start gap-4">
+                <img src="{{ asset($why->side_image) }}" alt="Why side" class="h-24 w-auto rounded border border-slate-200 object-cover">
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+                    <input type="checkbox" name="remove_side_image" value="1" class="rounded border-slate-300">
+                    Remove side image
+                </label>
+            </div>
+        @endif
+
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Side image (optional)</label>
+            <input type="file" name="side_image" accept="image/*" class="w-full text-sm text-slate-600">
+            @error('side_image')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
+
+        <h2 class="text-lg font-semibold text-slate-800 border-b border-slate-200 pb-2 pt-2">Mission &amp; vision</h2>
+
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Mission title</label>
+            <input type="text" name="mission_title" value="{{ old('mission_title', $why->mission_title) }}" class="w-full rounded border border-slate-300 px-3 py-2">
+            @error('mission_title')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Mission body</label>
+            <textarea name="mission_body" rows="3" class="w-full rounded border border-slate-300 px-3 py-2">{{ old('mission_body', $why->mission_body) }}</textarea>
+            @error('mission_body')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Vision title</label>
+            <input type="text" name="vision_title" value="{{ old('vision_title', $why->vision_title) }}" class="w-full rounded border border-slate-300 px-3 py-2">
+            @error('vision_title')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Vision body</label>
+            <textarea name="vision_body" rows="3" class="w-full rounded border border-slate-300 px-3 py-2">{{ old('vision_body', $why->vision_body) }}</textarea>
+            @error('vision_body')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+        </div>
+
+        <h2 class="text-lg font-semibold text-slate-800 border-b border-slate-200 pb-2 pt-2">Impact stats</h2>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 1 value</label>
+                <input type="text" name="impact_stat1_value" value="{{ old('impact_stat1_value', $why->impact_stat1_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="15+">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 1 label</label>
+                <input type="text" name="impact_stat1_label" value="{{ old('impact_stat1_label', $why->impact_stat1_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Years">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 2 value</label>
+                <input type="text" name="impact_stat2_value" value="{{ old('impact_stat2_value', $why->impact_stat2_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="5000+">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 2 label</label>
+                <input type="text" name="impact_stat2_label" value="{{ old('impact_stat2_label', $why->impact_stat2_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Customers">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 3 value</label>
+                <input type="text" name="impact_stat3_value" value="{{ old('impact_stat3_value', $why->impact_stat3_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="100+">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 3 label</label>
+                <input type="text" name="impact_stat3_label" value="{{ old('impact_stat3_label', $why->impact_stat3_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Cities">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 4 value</label>
+                <input type="text" name="impact_stat4_value" value="{{ old('impact_stat4_value', $why->impact_stat4_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="99%">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 4 label</label>
+                <input type="text" name="impact_stat4_label" value="{{ old('impact_stat4_label', $why->impact_stat4_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Satisfaction">
+            </div>
         </div>
 
         <button type="submit" class="px-4 py-2 bg-slate-800 text-white rounded hover:bg-slate-700">Save section settings</button>

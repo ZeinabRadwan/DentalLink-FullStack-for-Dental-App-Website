@@ -14,6 +14,9 @@
                     <a href="{{ route('home') }}" class="store-footer-logo-link">
                         <img src="{{ asset('images/logo.png') }}" alt="{{ config('app.name') }}" class="store-footer-logo">
                     </a>
+                    @if ($footerSettings->quote)
+                        <p class="store-footer-quote">“{{ $footerSettings->quote }}”</p>
+                    @endif
                     @if ($footerSettings->tagline)
                         <p class="store-footer-tagline">{{ $footerSettings->tagline }}</p>
                     @endif
@@ -21,7 +24,7 @@
 
                 <div class="store-footer-grid">
                     <div class="store-footer-col">
-                        <h3 class="store-footer-heading">Contact Information</h3>
+                        <h3 class="store-footer-heading">{{ __('Contact Information') }}</h3>
                         <ul class="store-footer-list">
                             @if ($footerSettings->phone)
                                 <li>
@@ -52,7 +55,7 @@
 
                     @if ($footerSupportLinks->isNotEmpty())
                         <div class="store-footer-col">
-                            <h3 class="store-footer-heading">Customer Support</h3>
+                            <h3 class="store-footer-heading">{{ __('Customer Support') }}</h3>
                             <ul class="store-footer-list store-footer-links">
                                 @foreach ($footerSupportLinks as $link)
                                     <li>
@@ -65,7 +68,7 @@
 
                     @if ($footerExploreLinks->isNotEmpty())
                         <div class="store-footer-col">
-                            <h3 class="store-footer-heading">Explore</h3>
+                            <h3 class="store-footer-heading">{{ __('Explore') }}</h3>
                             <ul class="store-footer-list store-footer-links">
                                 @foreach ($footerExploreLinks as $link)
                                     <li><a href="{{ $link->resolvedUrl() }}">{{ $link->label }}</a></li>
@@ -76,7 +79,7 @@
 
                     @if ($footerSocialLinks->isNotEmpty())
                         <div class="store-footer-col">
-                            <h3 class="store-footer-heading">Network</h3>
+                            <h3 class="store-footer-heading">{{ __('Network') }}</h3>
                             <div class="store-footer-network-grid">
                                 @foreach ($footerSocialLinks as $link)
                                     <a href="{{ $link->resolvedUrl() }}" class="store-footer-network-item" aria-label="{{ $link->label }}" target="_blank" rel="noopener">
@@ -92,7 +95,7 @@
 
                     @if ($footerSettings->newsletter_enabled)
                         <div class="store-footer-col store-footer-newsletter">
-                            <h3 class="store-footer-heading">Newsletter Sign-up</h3>
+                            <h3 class="store-footer-heading">{{ __('Newsletter Sign-up') }}</h3>
                             <form class="store-footer-newsletter-form" action="#" method="post" onsubmit="event.preventDefault();">
                                 @csrf
                                 <input type="email" name="email" placeholder="{{ $footerSettings->newsletter_placeholder }}" aria-label="Email address" required class="store-footer-input">
@@ -107,13 +110,13 @@
                 <p class="store-footer-copyright">{{ $footerSettings->copyrightLine() }}</p>
                 <div class="store-footer-legal">
                     @if ($footerSettings->terms_url)
-                        <a href="{{ str_starts_with($footerSettings->terms_url, 'http') || str_starts_with($footerSettings->terms_url, '#') ? $footerSettings->terms_url : url($footerSettings->terms_url) }}">Terms &amp; Conditions</a>
+                        <a href="{{ str_starts_with($footerSettings->terms_url, 'http') || str_starts_with($footerSettings->terms_url, '#') ? $footerSettings->terms_url : url($footerSettings->terms_url) }}">{{ __('Terms & Conditions') }}</a>
                     @endif
                     @if ($footerSettings->terms_url && $footerSettings->privacy_url)
                         <span class="store-footer-divider" aria-hidden="true">·</span>
                     @endif
                     @if ($footerSettings->privacy_url)
-                        <a href="{{ str_starts_with($footerSettings->privacy_url, 'http') || str_starts_with($footerSettings->privacy_url, '#') ? $footerSettings->privacy_url : url($footerSettings->privacy_url) }}">Privacy Policy</a>
+                        <a href="{{ str_starts_with($footerSettings->privacy_url, 'http') || str_starts_with($footerSettings->privacy_url, '#') ? $footerSettings->privacy_url : url($footerSettings->privacy_url) }}">{{ __('Privacy Policy') }}</a>
                     @endif
                 </div>
             </div>
