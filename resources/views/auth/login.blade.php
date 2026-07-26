@@ -1,50 +1,50 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login | {{ config('app.name') }}</title>
-    @if (file_exists(public_path('build/manifest.json')))
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
-        <script src="https://cdn.tailwindcss.com"></script>
+@extends('layouts.auth')
+
+@section('title', __('Login'))
+
+@section('content')
+    <h1 class="auth-heading">{{ __('Welcome Back') }}</h1>
+    <p class="auth-sub">{{ __('Sign in to manage your dental inventory, orders and suppliers.') }}</p>
+
+    @if ($errors->any())
+        <ul class="auth-errors">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     @endif
-</head>
-<body class="antialiased min-h-screen flex items-center justify-center bg-slate-100">
-    <div class="w-full max-w-md p-6 bg-white rounded-lg shadow">
-        <h1 class="text-xl font-bold text-slate-800 mb-4">Sign in</h1>
-        @if ($errors->any())
-            <ul class="mb-4 text-sm text-red-600">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        @endif
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
-            <div class="mb-4">
-                <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email</label>
-                <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus
-                    class="w-full rounded border border-slate-300 px-3 py-2">
+
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+        <div class="auth-field">
+            <label for="email" class="auth-label">{{ __('Email Address') }}</label>
+            <div class="auth-input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>
+                </svg>
+                <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus autocomplete="email" class="auth-input" placeholder="name@clinic.com">
             </div>
-            <div class="mb-4">
-                <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
-                <input type="password" name="password" id="password" required
-                    class="w-full rounded border border-slate-300 px-3 py-2">
+        </div>
+
+        <div class="auth-field">
+            <label for="password" class="auth-label">{{ __('Password') }}</label>
+            <div class="auth-input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                </svg>
+                <input type="password" name="password" id="password" required autocomplete="current-password" class="auth-input" placeholder="••••••••">
             </div>
-            <div class="mb-4">
-                <label class="inline-flex items-center">
-                    <input type="checkbox" name="remember" class="rounded border-slate-300">
-                    <span class="ml-2 text-sm text-slate-600">Remember me</span>
-                </label>
-            </div>
-            <button type="submit" class="w-full bg-slate-800 text-white py-2 px-4 rounded hover:bg-slate-700">Login</button>
-        </form>
-        <p class="mt-4 text-center text-sm text-slate-600">
-            <a href="{{ route('register') }}" class="text-slate-800 underline">Create an account</a>
-            &nbsp;·&nbsp;
-            <a href="{{ url('/admin') }}" class="text-slate-500">Admin</a>
-        </p>
-    </div>
-</body>
-</html>
+        </div>
+
+        <div class="auth-row">
+            <a href="{{ route('home') }}" class="auth-link">{{ __('Forgot Password?') }}</a>
+        </div>
+
+        <button type="submit" class="auth-submit">{{ __('Login') }}</button>
+    </form>
+
+    <p class="auth-switch">
+        {{ __('New to Dental Link?') }}
+        <a href="{{ route('register') }}">{{ __('Create an account') }}</a>
+    </p>
+@endsection

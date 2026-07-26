@@ -146,215 +146,149 @@
             background: rgba(153, 0, 17, 0.08);
             color: #990011;
         }
-        /* Floating glass navbar */
-        .store-navbar-shell {
+        /* Premium professional navbar */
+        .store-navbar-shell,
+        .dl-nav {
             position: sticky;
             top: 0;
-            z-index: 50;
-            margin-top: 0.25rem;
-            padding: 1rem 0.75rem 0;
+            z-index: 80;
+            width: 100%;
+            pointer-events: none;
+            font-family: var(--store-font);
             overflow: visible;
-            pointer-events: none;
-            font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
         }
-        @media (min-width: 640px) {
-            .store-navbar-shell {
-                margin-top: 0.375rem;
-                padding: 1.15rem 1rem 0;
-            }
-        }
-        .store-navbar-container {
-            position: relative;
-            width: 80%;
-            max-width: 80%;
-            margin: 0 auto;
+        .dl-nav__bar {
             pointer-events: auto;
-            flex-shrink: 0;
-        }
-        .store-navbar-container::before {
-            content: '';
-            position: absolute;
-            left: 10%;
-            right: 10%;
-            top: 40%;
-            bottom: -8%;
-            background: radial-gradient(ellipse at 50% 0%, rgba(153, 0, 17, 0.05), transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .store-navbar {
             position: relative;
             z-index: 1;
             width: 100%;
-            padding: 0 1rem 0 8.75rem;
             overflow: visible;
-            border-radius: 9999px;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.88) 0%,
-                rgba(255, 255, 255, 0.72) 48%,
-                rgba(255, 252, 252, 0.78) 100%
-            );
-            backdrop-filter: var(--store-nav-blur);
-            -webkit-backdrop-filter: var(--store-nav-blur);
-            border: none;
-            box-shadow:
-                0 12px 44px rgba(0, 0, 0, 0.08),
-                0 2px 10px rgba(153, 0, 17, 0.04),
-                0 0 0 1px rgba(255, 255, 255, 0.5);
-            transition: box-shadow 0.35s var(--store-ease), background 0.35s var(--store-ease);
+            background: rgba(255, 255, 255, 0.72);
+            border-bottom: 1px solid transparent;
+            backdrop-filter: blur(18px) saturate(1.5);
+            -webkit-backdrop-filter: blur(18px) saturate(1.5);
+            transition:
+                background 0.35s var(--store-ease),
+                border-color 0.35s var(--store-ease),
+                box-shadow 0.35s var(--store-ease);
         }
-        .store-navbar__shine {
-            position: absolute;
-            inset: 1px 12% auto 12%;
-            height: 42%;
-            border-radius: 9999px 9999px 40% 40%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
-            pointer-events: none;
-            z-index: 0;
+        .dl-nav.is-scrolled .dl-nav__bar,
+        .store-navbar.is-scrolled,
+        .dl-nav__bar.is-scrolled {
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom-color: rgba(236, 236, 236, 0.95);
+            box-shadow: 0 10px 40px rgba(30, 30, 30, 0.06);
         }
-        .store-navbar__inner {
+        .dl-nav__inner {
             position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            z-index: 2;
+            width: min(1180px, calc(100% - 1.25rem));
+            margin: 0 auto;
+            min-height: 4.75rem;
+            display: flex;
             align-items: center;
-            column-gap: 1rem;
-            min-height: 3rem;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-block: 0.55rem;
+            padding-inline-start: 6.75rem;
             overflow: visible;
         }
-        @media (min-width: 640px) {
-            .store-navbar {
-                padding-left: 10rem;
-            }
-            .store-navbar__inner {
-                min-height: 3.25rem;
+        @media (min-width: 768px) {
+            .dl-nav__inner {
+                width: min(1180px, calc(100% - 2rem));
+                min-height: 5.25rem;
+                padding-inline-start: 8.25rem;
             }
         }
         @media (min-width: 1024px) {
-            .store-navbar {
-                padding-left: 10.5rem;
-                padding-right: 1.25rem;
+            .dl-nav__inner {
+                min-height: 5.5rem;
+                padding-inline-start: 9.5rem;
             }
         }
-        .store-nav-glass-group {
+        .dl-nav__brand {
+            position: absolute;
+            inset-inline-start: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 6;
             display: inline-flex;
             align-items: center;
-            gap: 0.125rem;
-            padding: 0.1875rem;
-            box-sizing: border-box;
-        }
-        .store-nav-center {
-            grid-column: 2;
-            justify-self: center;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem 0.75rem;
-            max-width: 100%;
-        }
-        @media (min-width: 900px) {
-            .store-nav-center {
-                flex-wrap: nowrap;
-                gap: 0.75rem 1rem;
-            }
-        }
-        .store-nav-links {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .store-nav-links__track {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.125rem;
-            padding: 0;
-            border-radius: 0;
-            background: transparent;
-        }
-        @media (min-width: 640px) {
-            .store-nav-links__track {
-                gap: 0.25rem;
-            }
-        }
-        .store-nav-search {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            width: 100%;
-            max-width: 11rem;
-            height: 2.5rem;
-            padding: 0 0.875rem 0 0.625rem;
-            border-radius: 9999px;
-            background: transparent;
-            box-shadow: none;
-            transition: box-shadow 0.25s var(--store-ease);
-        }
-        @media (min-width: 640px) {
-            .store-nav-search {
-                max-width: 13rem;
-            }
-        }
-        @media (min-width: 900px) {
-            .store-nav-search {
-                width: auto;
-                min-width: 12rem;
-                max-width: 16rem;
-            }
-        }
-        .store-nav-search:focus-within {
-            background: rgba(153, 0, 17, 0.05);
-            box-shadow: 0 0 0 3px var(--store-hover-ring);
-        }
-        @media (max-width: 479px) {
-            .store-nav-center {
-                gap: 0.375rem 0.5rem;
-            }
-            .store-nav-search {
-                max-width: 9.5rem;
-                height: 2.25rem;
-                padding-right: 0.625rem;
-            }
-        }
-        .store-nav-search__icon {
+            text-decoration: none;
+            line-height: 0;
             flex-shrink: 0;
+            pointer-events: auto;
+            filter: drop-shadow(0 10px 22px rgba(30, 30, 30, 0.14));
+        }
+        .dl-nav__brand img {
+            display: block;
+            height: 5.75rem;
+            width: auto;
+            max-width: none;
+            object-fit: contain;
+        }
+        @media (min-width: 768px) {
+            .dl-nav__brand img {
+                height: 6.75rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .dl-nav__brand img {
+                height: 7.5rem;
+            }
+        }
+        .dl-nav__menu-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #6b7280;
-            pointer-events: none;
+            width: 2.5rem;
+            height: 2.5rem;
+            margin-inline-end: auto;
+            border: 1px solid rgba(30, 30, 30, 0.08);
+            border-radius: 0.85rem;
+            background: rgba(247, 248, 250, 0.95);
+            color: #1E1E1E;
+            cursor: pointer;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 4px 14px rgba(30, 30, 30, 0.06);
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
-        .store-nav-search:focus-within .store-nav-search__icon {
-            color: var(--store-brand);
+        .dl-nav__menu-btn:hover,
+        .dl-nav__menu-btn[aria-expanded="true"] {
+            color: #C8102E;
+            border-color: rgba(200, 16, 46, 0.2);
+            background: rgba(200, 16, 46, 0.06);
         }
-        .store-nav-search__input {
+        @media (min-width: 1024px) {
+            .dl-nav__menu-btn { display: none; }
+        }
+        .dl-nav__links--desktop {
+            display: none;
+            align-items: center;
+            justify-content: center;
             flex: 1;
             min-width: 0;
-            height: 100%;
-            padding: 0;
-            border: none;
-            background: transparent;
-            font-family: inherit;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            color: #1A1A1A;
-            outline: none;
         }
-        .store-nav-search__input::placeholder {
-            color: #9ca3af;
+        @media (min-width: 1024px) {
+            .dl-nav__links--desktop { display: flex; }
         }
-        @media (min-width: 640px) {
-            .store-nav-search__input {
-                font-size: 0.875rem;
-            }
+        .dl-nav__track {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.15rem;
+            padding: 0.2rem;
+            border-radius: 9999px;
+            background: rgba(247, 248, 250, 0.85);
+            border: 1px solid rgba(236, 236, 236, 0.95);
         }
         .store-nav-link {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.5rem 1rem;
-            color: #4A4D4E;
+            padding: 0.55rem 0.95rem;
+            color: #4B5563;
             font-size: 0.8125rem;
             font-weight: 500;
             letter-spacing: 0.01em;
@@ -363,211 +297,99 @@
             border: none;
             background: transparent;
             white-space: nowrap;
-            transition:
-                color 0.25s var(--store-ease),
-                background 0.25s var(--store-ease),
-                box-shadow 0.25s var(--store-ease);
-        }
-        @media (min-width: 640px) {
-            .store-nav-link {
-                padding: 0.5rem 1.25rem;
-                font-size: 0.875rem;
-            }
+            transition: color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
         }
         .store-nav-link:hover,
         .store-nav-link:focus-visible {
-            color: var(--store-brand);
+            color: #C8102E;
+            background: rgba(255, 255, 255, 0.95);
             text-decoration: none;
-            background: rgba(153, 0, 17, 0.08);
-            box-shadow: none;
         }
         .store-nav-link.is-active {
             color: #fff;
             font-weight: 600;
-            text-decoration: none;
-            background: linear-gradient(180deg, #b80015 0%, #990011 55%, #7a000e 100%);
-            box-shadow:
-                0 4px 16px rgba(153, 0, 17, 0.32),
-                0 0 20px rgba(153, 0, 17, 0.12);
+            background: #C8102E;
+            box-shadow: 0 8px 20px rgba(200, 16, 46, 0.28);
         }
         .store-nav-link.is-active:hover,
         .store-nav-link.is-active:focus-visible {
             color: #fff;
-            filter: brightness(1.05);
-            box-shadow:
-                0 6px 20px rgba(153, 0, 17, 0.38),
-                0 0 24px rgba(153, 0, 17, 0.14);
+            background: #9E0C24;
         }
-        .store-nav-brand {
-            position: absolute;
-            left: 3%;
-            top: 0;
-            z-index: 6;
-            display: inline-flex;
-            align-items: flex-end;
-            padding: 0;
-            color: #1A1A1A;
-            font-weight: 600;
-            text-decoration: none;
-            transform: translateY(-32%);
-            transition: transform 0.35s var(--store-ease), filter 0.35s var(--store-ease);
-            pointer-events: auto;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.1));
-        }
-        .store-nav-brand:hover {
-            transform: translateY(-34%) scale(1.03);
-            filter: drop-shadow(0 10px 22px rgba(153, 0, 17, 0.18));
-        }
-        .store-nav-brand img {
-            display: block;
-            width: auto;
-            height: 7rem;
-            transition: filter 0.35s var(--store-ease);
-        }
-        .store-nav-cta {
+        .dl-nav__right {
             display: inline-flex;
             align-items: center;
-            background: linear-gradient(180deg, #b80015 0%, #990011 45%, #7a000e 100%);
-            color: #fff;
-            font-size: 0.8125rem;
-            font-weight: 600;
-            padding: 0.4375rem 1rem;
-            border-radius: 9999px;
-            border: none;
-            box-shadow: 0 4px 14px rgba(153, 0, 17, 0.3);
-            text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-        }
-        .store-nav-cta:hover {
-            color: #fff;
-            text-decoration: none;
-            filter: brightness(1.06);
-            box-shadow: 0 6px 18px rgba(153, 0, 17, 0.4);
-            transform: translateY(-1px);
-        }
-        .store-nav-dropdown-panel a,
-        .store-nav-dropdown-panel button {
-            color: #1A1A1A;
-            transition: color 0.2s ease, background 0.2s ease;
-        }
-        .store-nav-dropdown-panel a:hover,
-        .store-nav-dropdown-panel button:hover {
-            color: #990011;
-            background: rgba(153, 0, 17, 0.06);
-        }
-        .store-nav-icon-btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            justify-content: flex-end;
+            gap: 0.45rem;
             flex-shrink: 0;
-            width: 2.5rem;
-            height: 2.5rem;
-            padding: 0;
-            color: #1A1A1A;
+        }
+        @media (min-width: 768px) {
+            .dl-nav__right { gap: 0.65rem; }
+        }
+        .dl-nav__search-wrap {
+            display: none;
+        }
+        @media (min-width: 900px) {
+            .dl-nav__search-wrap { display: block; }
+        }
+        .store-nav-search {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            width: 11.5rem;
+            height: 2.45rem;
+            padding: 0 0.85rem 0 0.75rem;
             border-radius: 9999px;
+            background: #F7F8FA;
+            border: 1px solid #ECECEC;
+            transition: width 0.3s var(--store-ease), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        @media (min-width: 1100px) {
+            .store-nav-search { width: 13.5rem; }
+        }
+        .store-nav-search:focus-within {
+            width: 16rem;
+            background: #fff;
+            border-color: rgba(200, 16, 46, 0.28);
+            box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.08);
+        }
+        .store-nav-search__icon {
+            flex-shrink: 0;
+            display: inline-flex;
+            color: #9CA3AF;
+        }
+        .store-nav-search:focus-within .store-nav-search__icon {
+            color: #C8102E;
+        }
+        .store-nav-search__input {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
             border: none;
             background: transparent;
-            text-decoration: none;
-            box-shadow: none;
-            transition:
-                color var(--store-duration) var(--store-ease),
-                background var(--store-duration) var(--store-ease),
-                transform var(--store-duration) var(--store-ease);
+            outline: none;
+            font: inherit;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: #1E1E1E;
         }
-        .store-nav-icon-btn svg {
-            display: block;
-            flex-shrink: 0;
-        }
-        .store-nav-icon-btn:hover,
-        .store-nav-icon-btn:focus-visible {
-            color: var(--store-brand);
-            background: rgba(153, 0, 17, 0.08);
-            box-shadow: none;
-            transform: translateY(-1px);
-            text-decoration: none;
-        }
-        .store-nav-icon-btn:active {
-            transform: translateY(0);
-        }
-        .store-nav-cart-badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            pointer-events: none;
-        }
-        .store-nav-actions .store-count-badge {
-            border: none;
-            box-shadow: 0 2px 8px rgba(153, 0, 17, 0.35);
-        }
-        .store-nav-actions .store-count-badge.is-zero {
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-        }
-        @media (max-width: 479px) {
-            .store-nav-links__track .store-nav-link {
-                padding: 0.4375rem 0.75rem;
-                font-size: 0.75rem;
-            }
-        }
-        .store-navbar.is-scrolled {
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.82) 0%,
-                rgba(247, 248, 250, 0.78) 100%
-            );
-            backdrop-filter: blur(24px) saturate(1.8);
-            -webkit-backdrop-filter: blur(24px) saturate(1.8);
-            box-shadow:
-                0 16px 48px rgba(30, 30, 30, 0.08),
-                0 0 0 1px rgba(236, 236, 236, 0.9);
-        }
-        .store-nav-actions {
-            display: inline-flex;
-            align-items: center;
-            gap: 1.25rem;
-            margin-left: 0;
-            padding-left: 0;
-        }
-        @media (min-width: 640px) {
-            .store-nav-actions {
-                gap: 1.5rem;
-            }
-        }
-        .store-nav-auth-links {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-            margin-left: 0;
-        }
-        .store-nav-tools {
-            grid-column: 3;
-            justify-self: end;
-            display: inline-flex;
-            align-items: center;
-            align-self: center;
-            gap: 0.75rem;
-            padding: 0.1875rem;
-            box-sizing: border-box;
-            min-height: 2.5rem;
-        }
+        .store-nav-search__input::placeholder { color: #9CA3AF; }
         .store-locale-toggle {
             display: inline-flex;
             align-items: center;
-            padding: 0.2rem;
+            padding: 0.18rem;
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid rgba(236, 236, 236, 0.95);
-            box-shadow: 0 4px 14px rgba(30, 30, 30, 0.04);
-            margin-inline-end: 0.25rem;
+            background: #F7F8FA;
+            border: 1px solid #ECECEC;
             flex-shrink: 0;
         }
         .store-locale-toggle__btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 2.1rem;
-            height: 1.85rem;
-            padding: 0 0.55rem;
+            min-width: 2rem;
+            height: 1.75rem;
+            padding: 0 0.5rem;
             border-radius: 9999px;
             font-size: 0.6875rem;
             font-weight: 700;
@@ -576,53 +398,81 @@
             text-decoration: none;
             transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
         }
-        .store-locale-toggle__btn:hover {
-            color: #1E1E1E;
-        }
+        .store-locale-toggle__btn:hover { color: #1E1E1E; }
         .store-locale-toggle__btn.is-active {
             background: #C8102E;
             color: #fff;
-            box-shadow: 0 6px 16px rgba(200, 16, 46, 0.28);
+            box-shadow: 0 6px 14px rgba(200, 16, 46, 0.25);
         }
-        @media (min-width: 640px) {
-            .store-nav-tools {
-                gap: 1.25rem;
-            }
-        }
-        .store-nav-tools > .store-nav-glass-group {
+        .store-nav-actions,
+        .store-nav-auth-links,
+        .store-nav-glass-group {
             display: inline-flex;
             align-items: center;
-            gap: 0.125rem;
-            padding: 0;
-            min-height: 100%;
+            gap: 0.2rem;
         }
-        .store-nav-dropdown-wrap {
-            position: relative;
-            margin-left: 0.25rem;
-        }
+        .store-nav-auth-links { display: none; }
         @media (min-width: 640px) {
-            .store-nav-dropdown-wrap {
-                margin-left: 0.5rem;
-            }
+            .store-nav-auth-links { display: inline-flex; gap: 0.35rem; }
         }
-        .store-nav-icon-btn--account {
-            padding: 0;
-            overflow: hidden;
+        .store-nav-cta {
+            display: inline-flex;
+            align-items: center;
+            background: #C8102E;
+            color: #fff;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            box-shadow: 0 8px 18px rgba(200, 16, 46, 0.25);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
-        .store-nav-dropdown-logout {
-            margin-top: 0.25rem;
-            padding-top: 0.25rem;
-            background: rgba(0, 0, 0, 0.03);
+        .store-nav-cta:hover {
+            color: #fff;
+            background: #9E0C24;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        .store-nav-icon-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.45rem;
+            height: 2.45rem;
+            color: #1E1E1E;
+            border-radius: 0.85rem;
+            background: transparent;
+            border: 1px solid transparent;
+            text-decoration: none;
+            transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .store-nav-icon-btn:hover,
+        .store-nav-icon-btn:focus-visible {
+            color: #C8102E;
+            background: rgba(200, 16, 46, 0.06);
+            border-color: rgba(200, 16, 46, 0.12);
+            text-decoration: none;
+        }
+        .store-nav-cart-badge {
+            position: absolute;
+            top: -3px;
+            inset-inline-end: -3px;
+            pointer-events: none;
+        }
+        .store-nav-actions .store-count-badge {
             border: none;
+            box-shadow: 0 2px 8px rgba(200, 16, 46, 0.3);
         }
-        /* Account dropdown */
+        .store-nav-dropdown-wrap { position: relative; }
         .store-nav-dropdown-menu {
             display: none;
             position: absolute;
-            right: 0;
+            inset-inline-end: 0;
             top: 100%;
-            padding-top: 0.625rem;
-            z-index: 60;
+            padding-top: 0.55rem;
+            z-index: 90;
             min-width: 14rem;
         }
         .store-nav-dropdown-wrap:hover .store-nav-dropdown-menu,
@@ -631,67 +481,55 @@
             display: block;
         }
         .store-nav-dropdown-panel {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: var(--store-nav-blur);
-            -webkit-backdrop-filter: var(--store-nav-blur);
-            border: none;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid #ECECEC;
             border-radius: 1rem;
-            box-shadow:
-                0 20px 56px rgba(0, 0, 0, 0.14),
-                0 4px 12px rgba(153, 0, 17, 0.06);
+            box-shadow: 0 18px 48px rgba(30, 30, 30, 0.12);
             overflow: hidden;
             animation: store-nav-dropdown-in 0.22s var(--store-ease);
         }
         @keyframes store-nav-dropdown-in {
-            from {
-                opacity: 0;
-                transform: translateY(-6px) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
-        button.store-nav-account {
-            font: inherit;
-            color: inherit;
+        .store-nav-dropdown-panel a,
+        .store-nav-dropdown-panel button {
+            color: #1E1E1E;
+            transition: color 0.2s ease, background 0.2s ease;
         }
+        .store-nav-dropdown-panel a:hover,
+        .store-nav-dropdown-panel button:hover {
+            color: #C8102E;
+            background: rgba(200, 16, 46, 0.06);
+        }
+        button.store-nav-account { font: inherit; color: inherit; }
         .store-nav-account {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            max-width: 11rem;
-            height: 2.5rem;
-            padding: 0 0.625rem 0 0.25rem;
-            border: none;
+            gap: 0.45rem;
+            max-width: 10.5rem;
+            height: 2.45rem;
+            padding: 0 0.55rem 0 0.2rem;
+            border: 1px solid transparent;
             border-radius: 9999px;
             background: transparent;
             cursor: pointer;
-            box-shadow: none;
-            transition: background 0.25s ease;
+            transition: background 0.2s ease, border-color 0.2s ease;
         }
         .store-nav-dropdown-wrap.is-open .store-nav-account,
         .store-nav-account:hover,
         .store-nav-account:focus-visible {
-            background: rgba(153, 0, 17, 0.08);
-            box-shadow: none;
+            background: rgba(200, 16, 46, 0.06);
+            border-color: rgba(200, 16, 46, 0.12);
         }
-        @media (min-width: 640px) {
-            .store-nav-account {
-                max-width: 12.5rem;
-                gap: 0.5rem;
-                padding-right: 0.625rem;
-            }
-        }
-        .store-nav-account-meta {
-            min-width: 0;
-            line-height: 1;
-        }
+        .store-nav-account-meta { min-width: 0; line-height: 1; }
         .store-nav-account-name {
             display: block;
             font-size: 0.8125rem;
             font-weight: 600;
-            color: #1A1A1A;
+            color: #1E1E1E;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -700,13 +538,12 @@
             flex-shrink: 0;
             width: 0.875rem;
             height: 0.875rem;
-            color: #9ca3af;
-            opacity: 0.9;
-            transition: transform 0.25s var(--store-ease), color 0.25s var(--store-ease);
+            color: #9CA3AF;
+            transition: transform 0.25s ease, color 0.25s ease;
         }
         .store-nav-dropdown-wrap.is-open .store-nav-account-chevron {
             transform: rotate(180deg);
-            color: var(--store-brand);
+            color: #C8102E;
         }
         .store-nav-avatar {
             flex-shrink: 0;
@@ -720,9 +557,8 @@
             font-size: 0.75rem;
             font-weight: 700;
             color: #fff;
-            background: linear-gradient(135deg, #b80015 0%, #990011 100%);
-            border: none;
-            box-shadow: 0 2px 8px rgba(153, 0, 17, 0.2);
+            background: linear-gradient(135deg, #E11D3F 0%, #C8102E 100%);
+            box-shadow: 0 2px 8px rgba(200, 16, 46, 0.22);
         }
         .store-nav-avatar img {
             width: 100%;
@@ -734,8 +570,8 @@
             align-items: center;
             gap: 0.75rem;
             padding: 0.875rem 1rem;
-            border-bottom: none;
-            background: rgba(0, 0, 0, 0.03);
+            background: rgba(247, 248, 250, 0.9);
+            border-bottom: 1px solid #ECECEC;
         }
         .store-nav-dropdown-header .store-nav-avatar {
             width: 2.5rem;
@@ -744,11 +580,118 @@
         }
         .store-nav-dropdown-email {
             font-size: 0.75rem;
-            color: #6b7280;
+            color: #6B7280;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .store-nav-dropdown-logout {
+            margin-top: 0.25rem;
+            padding-top: 0.25rem;
+            border-top: 1px solid #ECECEC;
+            background: transparent;
+        }
+
+        /* Mobile drawer */
+        .dl-nav__backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 85;
+            background: rgba(20, 20, 20, 0.42);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .dl-nav.is-open .dl-nav__backdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .dl-nav__drawer {
+            position: fixed;
+            top: 0;
+            inset-inline-start: 0;
+            z-index: 90;
+            width: min(20.5rem, 88vw);
+            height: 100vh;
+            height: 100dvh;
+            padding: 1.1rem 1rem 1.5rem;
+            background: #FFFFFF;
+            border-inline-end: 1px solid #ECECEC;
+            box-shadow: 24px 0 64px rgba(30, 30, 30, 0.12);
+            transform: translateX(-105%);
+            transition: transform 0.32s var(--store-ease);
+            overflow-y: auto;
+            pointer-events: none;
+        }
+        html.is-rtl .dl-nav__drawer { transform: translateX(105%); }
+        .dl-nav.is-open .dl-nav__drawer {
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+        .dl-nav__drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .dl-nav__drawer-title {
+            margin: 0;
+            font-family: var(--store-display);
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1E1E1E;
+        }
+        .dl-nav__drawer-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.35rem;
+            height: 2.35rem;
+            border: 1px solid #ECECEC;
+            border-radius: 0.8rem;
+            background: #F7F8FA;
+            color: #1E1E1E;
+            cursor: pointer;
+        }
+        .dl-nav__drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin: 0 0 1.25rem;
+        }
+        .dl-nav__drawer-links .store-nav-link {
+            justify-content: flex-start;
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 0.9rem;
+            font-size: 0.9375rem;
+        }
+        .dl-nav__drawer-search {
+            margin-bottom: 1.25rem;
+        }
+        .dl-nav__drawer-search .store-nav-search {
+            width: 100%;
+        }
+        .dl-nav__drawer-search .store-nav-search:focus-within {
+            width: 100%;
+        }
+        .dl-nav__drawer-auth {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .dl-nav__drawer-auth .store-nav-link,
+        .dl-nav__drawer-auth .store-nav-cta {
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+        }
+        @media (min-width: 1024px) {
+            .dl-nav__drawer,
+            .dl-nav__backdrop { display: none !important; }
+        }
+
         /* Footer — aligned with navbar glass system */
         .store-footer-shell {
             width: 100%;
@@ -1543,17 +1486,21 @@
     data-login-url="{{ route('login') }}"
     @auth data-wishlist-toggle-url="{{ route('wishlist.toggle') }}" @endauth
 >
-    <header class="store-navbar-shell" id="store-navbar-shell">
-        <div class="store-navbar-container">
-            <a href="{{ route('home') }}" class="store-nav-brand">
-                <img src="{{ ($headerSettings ?? null)?->logoUrl() ?? asset('images/logo.png') }}" alt="{{ config('app.name') }}">
-            </a>
-            <div class="store-navbar">
-                <span class="store-navbar__shine" aria-hidden="true"></span>
-                <div class="store-navbar__inner">
-                <div class="store-nav-center">
-                    <nav class="store-nav-links" aria-label="Main">
-                    <div class="store-nav-links__track">
+    <header class="dl-nav" id="store-navbar-shell" data-dl-nav>
+        <div class="dl-nav__bar" data-dl-nav-bar>
+            <div class="dl-nav__inner">
+                <a href="{{ route('home') }}" class="dl-nav__brand">
+                    <img src="{{ ($headerSettings ?? null)?->logoUrl() ?? asset('images/logo.png') }}" alt="{{ config('app.name') }}">
+                </a>
+
+                <button type="button" class="dl-nav__menu-btn" data-nav-toggle aria-expanded="false" aria-controls="dl-nav-drawer" aria-label="{{ __('Menu') }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <nav class="dl-nav__links dl-nav__links--desktop" aria-label="{{ __('Main navigation') }}">
+                    <div class="dl-nav__track">
                         @forelse($headerNavLinks ?? [] as $navLink)
                             @php
                                 $navHref = is_object($navLink) && method_exists($navLink, 'resolvedUrl')
@@ -1571,37 +1518,82 @@
                         @endforelse
                     </div>
                 </nav>
+
+                <div class="dl-nav__right">
                     @if(($headerSettings?->show_search ?? true))
-                        @include('store.partials.nav-search')
+                        <div class="dl-nav__search-wrap">
+                            @include('store.partials.nav-search')
+                        </div>
                     @endif
-                </div>
-                <div class="store-nav-tools">
+
                     @php $currentLocale = app()->getLocale(); @endphp
                     <div class="store-locale-toggle" role="group" aria-label="{{ __('Language') }}">
                         <a href="{{ route('locale.switch', 'en') }}"
                            class="store-locale-toggle__btn {{ $currentLocale === 'en' ? 'is-active' : '' }}"
-                           hreflang="en"
-                           lang="en"
+                           hreflang="en" lang="en"
                            @if($currentLocale === 'en') aria-current="true" @endif>EN</a>
                         <a href="{{ route('locale.switch', 'ar') }}"
                            class="store-locale-toggle__btn {{ $currentLocale === 'ar' ? 'is-active' : '' }}"
-                           hreflang="ar"
-                           lang="ar"
+                           hreflang="ar" lang="ar"
                            @if($currentLocale === 'ar') aria-current="true" @endif>AR</a>
                     </div>
+
                     <div class="store-nav-actions store-nav-glass-group">
                         @include('store.partials.nav-actions')
                     </div>
+
                     @guest
                         <div class="store-nav-auth-links store-nav-glass-group">
-                            <a href="{{ route('login') }}" class="store-nav-link hidden sm:inline-flex">{{ __('Login') }}</a>
-                            <a href="{{ route('register') }}" class="store-nav-cta hidden sm:inline-flex">{{ __('Register') }}</a>
+                            <a href="{{ route('login') }}" class="store-nav-link">{{ __('Login') }}</a>
+                            <a href="{{ route('register') }}" class="store-nav-cta">{{ __('Register') }}</a>
                         </div>
                     @endguest
                 </div>
-                </div>
             </div>
         </div>
+
+        <div class="dl-nav__backdrop" data-nav-backdrop></div>
+        <aside class="dl-nav__drawer" id="dl-nav-drawer" data-nav-drawer aria-hidden="true">
+            <div class="dl-nav__drawer-head">
+                <p class="dl-nav__drawer-title">{{ config('app.name') }}</p>
+                <button type="button" class="dl-nav__drawer-close" data-nav-close aria-label="{{ __('Close') }}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            @if(($headerSettings?->show_search ?? true))
+                <div class="dl-nav__drawer-search">
+                    @include('store.partials.nav-search', ['searchId' => 'store-nav-search-input-mobile'])
+                </div>
+            @endif
+
+            <nav class="dl-nav__drawer-links" aria-label="{{ __('Main navigation') }}">
+                @forelse($headerNavLinks ?? [] as $navLink)
+                    @php
+                        $navHref = is_object($navLink) && method_exists($navLink, 'resolvedUrl')
+                            ? $navLink->resolvedUrl()
+                            : ($navLink->resolvedUrl ?? '#');
+                        $navActive = is_object($navLink) && method_exists($navLink, 'isActiveRoute')
+                            ? $navLink->isActiveRoute()
+                            : (bool) ($navLink->isActiveRoute ?? false);
+                    @endphp
+                    <a href="{{ $navHref }}" class="store-nav-link {{ $navActive ? 'is-active' : '' }}">{{ __($navLink->label) }}</a>
+                @empty
+                    <a href="{{ route('home') }}" class="store-nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}">{{ __('Home') }}</a>
+                    <a href="{{ route('products.index') }}" class="store-nav-link {{ request()->routeIs('products.*') ? 'is-active' : '' }}">{{ __('Products') }}</a>
+                    <a href="{{ route('offers.index') }}" class="store-nav-link {{ request()->routeIs('offers.*') ? 'is-active' : '' }}">{{ __('Offers') }}</a>
+                @endforelse
+            </nav>
+
+            @guest
+                <div class="dl-nav__drawer-auth">
+                    <a href="{{ route('login') }}" class="store-nav-link">{{ __('Login') }}</a>
+                    <a href="{{ route('register') }}" class="store-nav-cta">{{ __('Register') }}</a>
+                </div>
+            @endguest
+        </aside>
     </header>
 
     <main class="mx-auto px-4 sm:px-6 py-6">
@@ -1647,13 +1639,42 @@
     </script>
     <script>
     (function () {
-        var navbar = document.querySelector('.store-navbar');
-        if (navbar) {
+        var nav = document.querySelector('[data-dl-nav]');
+        var bar = document.querySelector('[data-dl-nav-bar]');
+        if (nav && bar) {
             var onScroll = function () {
-                navbar.classList.toggle('is-scrolled', window.scrollY > 12);
+                var scrolled = window.scrollY > 8;
+                nav.classList.toggle('is-scrolled', scrolled);
+                bar.classList.toggle('is-scrolled', scrolled);
             };
             onScroll();
             window.addEventListener('scroll', onScroll, { passive: true });
+        }
+
+        if (nav) {
+            var toggle = nav.querySelector('[data-nav-toggle]');
+            var closeBtn = nav.querySelector('[data-nav-close]');
+            var backdrop = nav.querySelector('[data-nav-backdrop]');
+            var drawer = nav.querySelector('[data-nav-drawer]');
+
+            function setOpen(open) {
+                nav.classList.toggle('is-open', open);
+                document.body.style.overflow = open ? 'hidden' : '';
+                if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (drawer) drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            }
+
+            if (toggle) toggle.addEventListener('click', function () {
+                setOpen(!nav.classList.contains('is-open'));
+            });
+            if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+            if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setOpen(false);
+            });
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 1024) setOpen(false);
+            });
         }
 
         document.querySelectorAll('[data-store-dropdown]').forEach(function (wrap) {
