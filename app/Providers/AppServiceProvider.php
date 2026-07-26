@@ -53,6 +53,29 @@ class AppServiceProvider extends ServiceProvider
             $view->with('footerSupportLinks', \App\Models\FooterLink::section(\App\Models\FooterLink::SECTION_SUPPORT)->active()->ordered()->get());
             $view->with('footerExploreLinks', \App\Models\FooterLink::section(\App\Models\FooterLink::SECTION_EXPLORE)->active()->ordered()->get());
             $view->with('footerSocialLinks', \App\Models\FooterLink::section(\App\Models\FooterLink::SECTION_SOCIAL)->active()->ordered()->get());
+
+            $headerSettings = null;
+            $headerNavLinks = collect();
+            try {
+                if (\Illuminate\Support\Facades\Schema::hasTable('header_settings')) {
+                    $headerSettings = \App\Models\HeaderSetting::current();
+                }
+                if (\Illuminate\Support\Facades\Schema::hasTable('header_nav_links')) {
+                    $headerNavLinks = \App\Models\HeaderNavLink::active()->ordered()->get();
+                }
+            } catch (\Throwable $e) {
+                $headerSettings = null;
+                $headerNavLinks = collect();
+            }
+            if ($headerNavLinks->isEmpty()) {
+                $headerNavLinks = collect([
+                    (object) ['label' => 'Home', 'resolvedUrl' => route('home'), 'isActiveRoute' => request()->routeIs('home')],
+                    (object) ['label' => 'Products', 'resolvedUrl' => route('products.index'), 'isActiveRoute' => request()->routeIs('products.*')],
+                    (object) ['label' => 'Offers', 'resolvedUrl' => route('offers.index'), 'isActiveRoute' => request()->routeIs('offers.*')],
+                ]);
+            }
+            $view->with('headerSettings', $headerSettings);
+            $view->with('headerNavLinks', $headerNavLinks);
         });
     }
 }

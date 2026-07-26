@@ -1,11 +1,17 @@
 <?php
 
 use App\Modules\Admin\Http\Controllers\BannerController;
+use App\Modules\Admin\Http\Controllers\BranchController;
 use App\Modules\Admin\Http\Controllers\BrandController;
 use App\Modules\Admin\Http\Controllers\CategoryController;
 use App\Modules\Admin\Http\Controllers\ContactController;
 use App\Modules\Admin\Http\Controllers\FooterController;
+use App\Modules\Admin\Http\Controllers\HeaderController;
+use App\Modules\Admin\Http\Controllers\HomeEventController;
 use App\Modules\Admin\Http\Controllers\HomeHeroController;
+use App\Modules\Admin\Http\Controllers\HomeTestimonialController;
+use App\Modules\Admin\Http\Controllers\HomeVideoController;
+use App\Modules\Admin\Http\Controllers\HomeWhyController;
 use App\Modules\Admin\Http\Controllers\CouponController;
 use App\Modules\Admin\Http\Controllers\CourierController;
 use App\Modules\Admin\Http\Controllers\DashboardController;
@@ -101,6 +107,37 @@ Route::middleware(['auth', 'admin.role'])->group(function (): void {
 
     Route::get('home-hero', [HomeHeroController::class, 'edit'])->name('home-hero.edit');
     Route::put('home-hero', [HomeHeroController::class, 'update'])->name('home-hero.update');
+
+    Route::get('header', [HeaderController::class, 'edit'])->name('header.edit');
+    Route::put('header/settings', [HeaderController::class, 'updateSettings'])->name('header.settings.update');
+    Route::post('header/links', [HeaderController::class, 'storeLink'])->name('header.links.store');
+    Route::put('header/links/{headerNavLink}', [HeaderController::class, 'updateLink'])->name('header.links.update');
+    Route::delete('header/links/{headerNavLink}', [HeaderController::class, 'destroyLink'])->name('header.links.destroy');
+    Route::post('header/links/{headerNavLink}/toggle', [HeaderController::class, 'toggleLink'])->name('header.links.toggle');
+    Route::post('header/links/reorder', [HeaderController::class, 'reorderLinks'])->name('header.links.reorder');
+
+    Route::get('home-why', [HomeWhyController::class, 'edit'])->name('home-why.edit');
+    Route::put('home-why/settings', [HomeWhyController::class, 'updateSettings'])->name('home-why.settings.update');
+    Route::post('home-why/items', [HomeWhyController::class, 'storeItem'])->name('home-why.items.store');
+    Route::put('home-why/items/{homeWhyItem}', [HomeWhyController::class, 'updateItem'])->name('home-why.items.update');
+    Route::delete('home-why/items/{homeWhyItem}', [HomeWhyController::class, 'destroyItem'])->name('home-why.items.destroy');
+    Route::post('home-why/items/{homeWhyItem}/toggle', [HomeWhyController::class, 'toggleItem'])->name('home-why.items.toggle');
+    Route::post('home-why/items/reorder', [HomeWhyController::class, 'reorderItems'])->name('home-why.items.reorder');
+
+    Route::get('home-video', [HomeVideoController::class, 'edit'])->name('home-video.edit');
+    Route::put('home-video', [HomeVideoController::class, 'update'])->name('home-video.update');
+
+    Route::resource('home-events', HomeEventController::class)->names('home-events')->except(['show']);
+    Route::post('home-events/{homeEvent}/toggle', [HomeEventController::class, 'toggle'])->name('home-events.toggle');
+    Route::post('home-events/reorder', [HomeEventController::class, 'reorder'])->name('home-events.reorder');
+
+    Route::resource('home-testimonials', HomeTestimonialController::class)->names('home-testimonials')->except(['show']);
+    Route::post('home-testimonials/{homeTestimonial}/toggle', [HomeTestimonialController::class, 'toggle'])->name('home-testimonials.toggle');
+    Route::post('home-testimonials/reorder', [HomeTestimonialController::class, 'reorder'])->name('home-testimonials.reorder');
+
+    Route::resource('branches', BranchController::class)->names('branches')->except(['show']);
+    Route::post('branches/{branch}/toggle', [BranchController::class, 'toggle'])->name('branches.toggle');
+    Route::post('branches/reorder', [BranchController::class, 'reorder'])->name('branches.reorder');
 
     Route::get('footer', [FooterController::class, 'edit'])->name('footer.edit');
     Route::put('footer/settings', [FooterController::class, 'updateSettings'])->name('footer.settings.update');

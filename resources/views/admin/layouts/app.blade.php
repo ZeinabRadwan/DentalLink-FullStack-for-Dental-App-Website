@@ -204,9 +204,15 @@
                 </div>
                 <div class="nav-section">
                     <p class="nav-section-title">Store front</p>
+                    <a href="{{ route('admin.header.edit') }}" class="{{ request()->routeIs('admin.header.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F4D1;</span> Header</a>
                     <a href="{{ route('admin.banners.index') }}" class="{{ request()->routeIs('admin.banners.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F5BC;</span> Banners</a>
                     <a href="{{ route('admin.home-hero.edit') }}" class="{{ request()->routeIs('admin.home-hero.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F3E0;</span> Home hero</a>
                     <a href="{{ route('admin.partners.index') }}" class="{{ request()->routeIs('admin.partners.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F91D;</span> Partners</a>
+                    <a href="{{ route('admin.home-why.edit') }}" class="{{ request()->routeIs('admin.home-why.*') ? 'active' : '' }}"><span class="nav-icon">&#x2B50;</span> Why Dental Link</a>
+                    <a href="{{ route('admin.home-video.edit') }}" class="{{ request()->routeIs('admin.home-video.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F3AC;</span> Home video</a>
+                    <a href="{{ route('admin.home-events.index') }}" class="{{ request()->routeIs('admin.home-events.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F4C5;</span> Events</a>
+                    <a href="{{ route('admin.home-testimonials.index') }}" class="{{ request()->routeIs('admin.home-testimonials.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F4AC;</span> Home reviews</a>
+                    <a href="{{ route('admin.branches.index') }}" class="{{ request()->routeIs('admin.branches.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F3E2;</span> Branches</a>
                     <a href="{{ route('admin.contacts.index') }}" class="{{ request()->routeIs('admin.contacts.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F4DE;</span> Contacts</a>
                     <a href="{{ route('admin.footer.edit') }}" class="{{ request()->routeIs('admin.footer.*') ? 'active' : '' }}"><span class="nav-icon">&#x1F4CB;</span> Footer</a>
                 </div>

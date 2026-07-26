@@ -1494,7 +1494,7 @@
     <header class="store-navbar-shell">
         <div class="store-navbar-container">
             <a href="{{ route('home') }}" class="store-nav-brand">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ config('app.name') }}">
+                <img src="{{ ($headerSettings ?? null)?->logoUrl() ?? asset('images/logo.png') }}" alt="{{ config('app.name') }}">
             </a>
             <div class="store-navbar">
                 <span class="store-navbar__shine" aria-hidden="true"></span>
@@ -1502,12 +1502,26 @@
                 <div class="store-nav-center">
                     <nav class="store-nav-links" aria-label="Main">
                     <div class="store-nav-links__track">
-                        <a href="{{ route('home') }}" class="store-nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a>
-                        <a href="{{ route('products.index') }}" class="store-nav-link {{ request()->routeIs('products.*') ? 'is-active' : '' }}">Products</a>
-                        <a href="{{ route('offers.index') }}" class="store-nav-link {{ request()->routeIs('offers.*') ? 'is-active' : '' }}">Offers</a>
+                        @forelse($headerNavLinks ?? [] as $navLink)
+                            @php
+                                $navHref = is_object($navLink) && method_exists($navLink, 'resolvedUrl')
+                                    ? $navLink->resolvedUrl()
+                                    : ($navLink->resolvedUrl ?? '#');
+                                $navActive = is_object($navLink) && method_exists($navLink, 'isActiveRoute')
+                                    ? $navLink->isActiveRoute()
+                                    : (bool) ($navLink->isActiveRoute ?? false);
+                            @endphp
+                            <a href="{{ $navHref }}" class="store-nav-link {{ $navActive ? 'is-active' : '' }}">{{ $navLink->label }}</a>
+                        @empty
+                            <a href="{{ route('home') }}" class="store-nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a>
+                            <a href="{{ route('products.index') }}" class="store-nav-link {{ request()->routeIs('products.*') ? 'is-active' : '' }}">Products</a>
+                            <a href="{{ route('offers.index') }}" class="store-nav-link {{ request()->routeIs('offers.*') ? 'is-active' : '' }}">Offers</a>
+                        @endforelse
                     </div>
                 </nav>
-                    @include('store.partials.nav-search')
+                    @if(($headerSettings?->show_search ?? true))
+                        @include('store.partials.nav-search')
+                    @endif
                 </div>
                 <div class="store-nav-tools">
                     <div class="store-nav-actions store-nav-glass-group">

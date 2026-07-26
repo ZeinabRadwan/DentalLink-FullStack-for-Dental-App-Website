@@ -4,9 +4,15 @@ namespace App\Http\Controllers\Store;
 
 use App\Http\Controllers\Controller;
 use App\Models\Banner;
+use App\Models\Branch;
+use App\Models\HomeEvent;
 use App\Models\HomeHeroSetting;
+use App\Models\HomeTestimonial;
+use App\Models\HomeVideoSetting;
+use App\Models\HomeWhyItem;
+use App\Models\HomeWhySetting;
+use App\Models\Offer;
 use App\Models\Partner;
-use App\Models\Category;
 use App\Models\Product;
 use Illuminate\View\View;
 
@@ -22,31 +28,33 @@ class HomeController extends Controller
             ->limit(8)
             ->get();
 
-        $newArrivals = Product::query()
-            ->where('is_active', true)
-            ->with(['category:id,name,slug', 'media'])
-            ->orderByDesc('created_at')
-            ->limit(8)
-            ->get();
-
-        $categories = Category::query()
-            ->where('is_active', true)
-            ->whereNull('parent_id')
-            ->with(['media' => fn ($q) => $q->orderBy('sort_order')->limit(1)])
-            ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
-            ->orderBy('sort_order')
+        $offers = Offer::query()
+            ->active()
+            ->current()
+            ->limit(6)
             ->get();
 
         $banners = Banner::active()->ordered()->get();
         $partners = Partner::active()->ordered()->get();
+        $why = HomeWhySetting::current();
+        $whyItems = HomeWhyItem::active()->ordered()->get();
+        $video = HomeVideoSetting::current();
+        $events = HomeEvent::active()->ordered()->limit(6)->get();
+        $testimonials = HomeTestimonial::active()->ordered()->limit(8)->get();
+        $branches = Branch::active()->ordered()->get();
 
         return view('store.home', [
             'banners' => $banners,
             'partners' => $partners,
             'hero' => HomeHeroSetting::current(),
             'featured' => $featured,
-            'newArrivals' => $newArrivals,
-            'categories' => $categories,
+            'offers' => $offers,
+            'why' => $why,
+            'whyItems' => $whyItems,
+            'video' => $video,
+            'events' => $events,
+            'testimonials' => $testimonials,
+            'branches' => $branches,
         ]);
     }
 }

@@ -16,6 +16,14 @@
 /public/build
 /public/hot
 /public/storage
+/public/images/banners/*
+/public/images/categories/*
+/public/images/partners/*
+!/public/images/banners/.gitkeep
+!/public/images/categories/.gitkeep
+!/public/images/partners/.gitkeep
+/.htaccess
+/deploy.log
 /storage/*.key
 /storage/pail
 /vendor
