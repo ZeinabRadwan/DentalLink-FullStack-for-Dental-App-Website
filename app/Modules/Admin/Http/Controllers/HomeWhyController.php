@@ -47,6 +47,10 @@ class HomeWhyController extends BaseAdminController
             'impact_stat3_label' => ['nullable', 'string', 'max:80'],
             'impact_stat4_value' => ['nullable', 'string', 'max:40'],
             'impact_stat4_label' => ['nullable', 'string', 'max:80'],
+            'impact_stat5_value' => ['nullable', 'string', 'max:40'],
+            'impact_stat5_label' => ['nullable', 'string', 'max:80'],
+            'impact_stat6_value' => ['nullable', 'string', 'max:40'],
+            'impact_stat6_label' => ['nullable', 'string', 'max:80'],
         ]);
 
         $validated['is_active'] = $request->boolean('is_active');

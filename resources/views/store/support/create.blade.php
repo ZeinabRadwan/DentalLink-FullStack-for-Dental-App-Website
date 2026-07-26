@@ -8,7 +8,7 @@
     @endguest
 
     @auth
-        <form action="{{ route('support.store') }}" method="POST" class="max-w-md space-y-4">
+        <form action="{{ route('support.store') }}" method="POST" class="space-y-4">
             @csrf
             <div>
                 <label class="block text-sm text-slate-600 mb-1">Subject</label>

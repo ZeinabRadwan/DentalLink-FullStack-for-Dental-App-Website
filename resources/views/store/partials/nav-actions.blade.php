@@ -16,9 +16,7 @@
             ->take(2)
             ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
             ->implode('');
-        $avatarUrl = $user->avatar
-            ? (str_starts_with($user->avatar, 'http') ? $user->avatar : asset($user->avatar))
-            : null;
+        $avatarUrl = $user->avatarUrl();
     @endphp
     <a href="{{ route('cart.index') }}" class="store-nav-icon-btn" aria-label="Cart, {{ $cartTotal }} items">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

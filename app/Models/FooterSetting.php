@@ -40,13 +40,13 @@ class FooterSetting extends Model
         return [
             'tagline' => 'Forging Connections in Precision Dentistry',
             'quote' => 'Perfectly in Sync',
-            'phone' => '+1-800-DENTAL-K',
+            'phone' => '01228806554',
             'email' => 'support@dentallink.co',
-            'address' => '123 Precision Way, BioCity',
+            'address' => 'امام كلية طب الاسنان - الازاريطة - الاسكندرية',
             'newsletter_enabled' => true,
-            'newsletter_placeholder' => 'email',
-            'subscribe_button_text' => 'SUBSCRIBE',
-            'terms_url' => '#',
+            'newsletter_placeholder' => 'email@clinic.com',
+            'subscribe_button_text' => 'Subscribe',
+            'terms_url' => '/terms',
             'privacy_url' => '#',
             'copyright_text' => null,
         ];

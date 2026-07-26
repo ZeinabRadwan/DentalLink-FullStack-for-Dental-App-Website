@@ -85,15 +85,15 @@
         <div class="grid sm:grid-cols-2 gap-4">
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Impact 1 value</label>
-                <input type="text" name="impact_stat1_value" value="{{ old('impact_stat1_value', $why->impact_stat1_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="15+">
+                <input type="text" name="impact_stat1_value" value="{{ old('impact_stat1_value', $why->impact_stat1_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="26">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Impact 1 label</label>
-                <input type="text" name="impact_stat1_label" value="{{ old('impact_stat1_label', $why->impact_stat1_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Years">
+                <input type="text" name="impact_stat1_label" value="{{ old('impact_stat1_label', $why->impact_stat1_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Years Experience">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Impact 2 value</label>
-                <input type="text" name="impact_stat2_value" value="{{ old('impact_stat2_value', $why->impact_stat2_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="5000+">
+                <input type="text" name="impact_stat2_value" value="{{ old('impact_stat2_value', $why->impact_stat2_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="18570+">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Impact 2 label</label>
@@ -101,19 +101,35 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Impact 3 value</label>
-                <input type="text" name="impact_stat3_value" value="{{ old('impact_stat3_value', $why->impact_stat3_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="100+">
+                <input type="text" name="impact_stat3_value" value="{{ old('impact_stat3_value', $why->impact_stat3_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="99%">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Impact 3 label</label>
-                <input type="text" name="impact_stat3_label" value="{{ old('impact_stat3_label', $why->impact_stat3_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Cities">
+                <input type="text" name="impact_stat3_label" value="{{ old('impact_stat3_label', $why->impact_stat3_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Customer Satisfaction">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Impact 4 value</label>
-                <input type="text" name="impact_stat4_value" value="{{ old('impact_stat4_value', $why->impact_stat4_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="99%">
+                <input type="text" name="impact_stat4_value" value="{{ old('impact_stat4_value', $why->impact_stat4_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="5+">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Impact 4 label</label>
-                <input type="text" name="impact_stat4_label" value="{{ old('impact_stat4_label', $why->impact_stat4_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Satisfaction">
+                <input type="text" name="impact_stat4_label" value="{{ old('impact_stat4_label', $why->impact_stat4_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Official Brands">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 5 value</label>
+                <input type="text" name="impact_stat5_value" value="{{ old('impact_stat5_value', $why->impact_stat5_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="8400+">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 5 label</label>
+                <input type="text" name="impact_stat5_label" value="{{ old('impact_stat5_label', $why->impact_stat5_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Premium Products">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 6 value</label>
+                <input type="text" name="impact_stat6_value" value="{{ old('impact_stat6_value', $why->impact_stat6_value) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="10000+">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Impact 6 label</label>
+                <input type="text" name="impact_stat6_label" value="{{ old('impact_stat6_label', $why->impact_stat6_label) }}" class="w-full rounded border border-slate-300 px-3 py-2" placeholder="Orders Delivered">
             </div>
         </div>
 

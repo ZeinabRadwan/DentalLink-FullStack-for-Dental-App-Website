@@ -44,24 +44,6 @@
                 </div>
             </div>
         </div>
-
-        @if ($hero->show_stats)
-        <div class="dl-stats" aria-label="Dental Link highlights">
-            @foreach ([
-                [$hero->stat1_value, $hero->stat1_label],
-                [$hero->stat2_value, $hero->stat2_label],
-                [$hero->stat3_value, $hero->stat3_label],
-                [$hero->stat4_value, $hero->stat4_label],
-            ] as [$value, $label])
-                @if ($value || $label)
-                <div class="dl-stats__item">
-                    <span class="dl-stats__value">{{ $value }}</span>
-                    <span class="dl-stats__label">{{ $label }}</span>
-                </div>
-                @endif
-            @endforeach
-        </div>
-        @endif
     </section>
     @endif
 
@@ -113,9 +95,12 @@
     {{-- Offers — premium cards --}}
     @if (isset($offers) && $offers->isNotEmpty())
     <section class="dl-section" id="offers" data-reveal aria-labelledby="home-offers-heading">
-        <header class="dl-section__head dl-section__head--center">
-            <p class="dl-section__eyebrow">{{ __('Limited opportunities') }}</p>
-            <h2 class="dl-section__title" id="home-offers-heading">{{ __('Special Offers') }}</h2>
+        <header class="dl-section__head">
+            <div>
+                <p class="dl-section__eyebrow">{{ __('Limited opportunities') }}</p>
+                <h2 class="dl-section__title" id="home-offers-heading">{{ __('Special Offers') }}</h2>
+            </div>
+            <a href="{{ route('offers.index') }}" class="dl-text-link">{{ __('View all offers') }} <span aria-hidden="true">→</span></a>
         </header>
         <div class="dl-offer-grid">
             @foreach ($offers as $offer)
@@ -194,16 +179,18 @@
             </article>
         </div>
 
-        <div class="dl-impact" aria-label="Impact">
+        <div class="dl-impact" aria-label="Impact" data-impact-counters>
             @foreach ([
                 [$why->impact_stat1_value, $why->impact_stat1_label],
                 [$why->impact_stat2_value, $why->impact_stat2_label],
                 [$why->impact_stat3_value, $why->impact_stat3_label],
                 [$why->impact_stat4_value, $why->impact_stat4_label],
+                [$why->impact_stat5_value, $why->impact_stat5_label],
+                [$why->impact_stat6_value, $why->impact_stat6_label],
             ] as [$value, $label])
                 @if ($value || $label)
                 <div class="dl-impact__item">
-                    <span class="dl-impact__value" data-count>{{ $value }}</span>
+                    <span class="dl-impact__value" data-count="{{ $value }}">0</span>
                     <span class="dl-impact__label">{{ $label }}</span>
                 </div>
                 @endif
@@ -254,6 +241,7 @@
                 <p class="dl-section__eyebrow">{{ __('Gatherings') }}</p>
                 <h2 class="dl-section__title" id="home-events-heading">{{ __('Events') }}</h2>
             </div>
+            <a href="{{ route('events.index') }}" class="dl-text-link">{{ __('View all events') }} <span aria-hidden="true">→</span></a>
         </header>
         <ol class="dl-timeline">
             @foreach ($events as $event)
@@ -324,28 +312,54 @@
                 <p class="dl-section__eyebrow">{{ __('Find us') }}</p>
                 <h2 class="dl-section__title" id="home-branches-heading">{{ __('Branches') }}</h2>
             </div>
+            <a href="{{ route('branches.index') }}" class="dl-text-link">{{ __('View all branches') }} <span aria-hidden="true">→</span></a>
         </header>
         <div class="dl-branch-grid">
             @foreach ($branches as $branch)
-                <article class="dl-branch-card" @if($branch->image) style="--branch-bg: url('{{ asset($branch->image) }}')" @endif>
-                    <div class="dl-branch-card__overlay"></div>
+                @php
+                    $mapQuery = $branch->address ?: ($branch->city ?: $branch->name);
+                    $mapEmbed = $branch->map_url
+                        ? (str_contains($branch->map_url, 'output=embed')
+                            ? $branch->map_url
+                            : 'https://maps.google.com/maps?q='.urlencode($mapQuery).'&z=15&output=embed')
+                        : 'https://maps.google.com/maps?q='.urlencode($mapQuery).'&z=15&output=embed';
+                    $mapLink = $branch->map_url ?: 'https://www.google.com/maps/search/?api=1&query='.urlencode($mapQuery);
+                @endphp
+                <article class="dl-branch-card">
+                    <div class="dl-branch-card__map" aria-hidden="true">
+                        @if ($branch->image)
+                            <div class="dl-branch-card__photo" style="background-image: url('{{ asset($branch->image) }}')"></div>
+                        @else
+                            <iframe
+                                src="{{ $mapEmbed }}"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title=""
+                                tabindex="-1"
+                            ></iframe>
+                        @endif
+                    </div>
+                    <div class="dl-branch-card__veil"></div>
                     <div class="dl-branch-card__content">
-                        <h3 class="dl-branch-card__name">{{ $branch->city ?: $branch->name }}</h3>
-                        @if ($branch->city && $branch->name !== $branch->city)
-                            <p class="dl-branch-card__sub">{{ $branch->name }}</p>
-                        @endif
-                        @if ($branch->address)
-                            <p class="dl-branch-card__address">{{ $branch->address }}</p>
-                        @endif
-                        <div class="dl-branch-card__actions">
-                            @if ($branch->map_url)
-                                <a href="{{ $branch->map_url }}" target="_blank" rel="noopener noreferrer" class="dl-btn dl-btn--soft">{{ __('View on Map') }}</a>
+                        <div class="dl-branch-card__top">
+                            <span class="dl-branch-card__pin" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                            </span>
+                            <h3 class="dl-branch-card__name">{{ $branch->city ?: $branch->name }}</h3>
+                            @if ($branch->city && $branch->name !== $branch->city)
+                                <p class="dl-branch-card__sub">{{ $branch->name }}</p>
                             @endif
+                            @if ($branch->address)
+                                <p class="dl-branch-card__address">{{ $branch->address }}</p>
+                            @endif
+                        </div>
+                        <div class="dl-branch-card__actions">
+                            <a href="{{ $mapLink }}" target="_blank" rel="noopener noreferrer" class="dl-branch-btn dl-branch-btn--primary">{{ __('View on Map') }}</a>
                             @if ($branch->phone)
-                                <a href="tel:{{ preg_replace('/\s+/', '', $branch->phone) }}" class="dl-btn dl-btn--ghost-dark">{{ __('Call') }}</a>
+                                <a href="tel:{{ preg_replace('/\s+/', '', $branch->phone) }}" class="dl-branch-btn">{{ __('Call') }}</a>
                             @endif
                             @if ($branch->whatsapp)
-                                <a href="https://wa.me/{{ preg_replace('/\D+/', '', $branch->whatsapp) }}" target="_blank" rel="noopener noreferrer" class="dl-btn dl-btn--ghost-dark">{{ __('WhatsApp') }}</a>
+                                <a href="https://wa.me/{{ preg_replace('/\D+/', '', $branch->whatsapp) }}" target="_blank" rel="noopener noreferrer" class="dl-branch-btn">{{ __('WhatsApp') }}</a>
                             @endif
                         </div>
                     </div>
@@ -373,8 +387,7 @@
     display: flex;
     flex-direction: column;
     gap: clamp(3.5rem, 7vw, 6rem);
-    margin: 0 auto;
-    max-width: 72rem;
+    margin: 0;
     padding-bottom: 2rem;
     font-family: var(--store-font);
 }
@@ -418,7 +431,6 @@
 }
 .dl-section__sub {
     margin: 0.5rem 0 0;
-    max-width: 36rem;
     color: var(--dl-muted);
     font-size: 0.95rem;
     line-height: 1.6;
@@ -506,14 +518,12 @@
     line-height: 1.08;
     letter-spacing: -0.04em;
     color: var(--dl-ink);
-    max-width: 14ch;
 }
 .dl-hero__lead {
     margin: 1rem 0 0;
     font-size: 1.05rem;
     line-height: 1.55;
     color: var(--dl-muted);
-    max-width: 28rem;
 }
 .dl-hero__actions {
     display: flex;
@@ -829,20 +839,41 @@
 .dl-impact {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    gap: 1rem 0.75rem;
     margin-top: 2rem;
+    padding: 1.5rem 1rem;
+    border-radius: var(--dl-radius);
+    background:
+        radial-gradient(ellipse 70% 120% at 0% 0%, rgba(200, 16, 46, 0.06), transparent 55%),
+        #fff;
+    border: 1px solid var(--dl-silver);
+    box-shadow: var(--dl-shadow);
 }
-@media (min-width: 768px) { .dl-impact { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) {
+    .dl-impact { grid-template-columns: repeat(3, 1fr); padding: 1.75rem 1.25rem; }
+}
+@media (min-width: 1100px) {
+    .dl-impact { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+}
 .dl-impact__item { text-align: center; padding: 0.5rem; }
 .dl-impact__value {
     display: block;
     font-family: var(--store-display);
-    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-size: clamp(1.55rem, 2.6vw, 2.1rem);
     font-weight: 700;
     letter-spacing: -0.04em;
-    color: var(--dl-ink);
+    color: var(--dl-red);
+    font-variant-numeric: tabular-nums;
 }
-.dl-impact__label { display: block; margin-top: 0.25rem; font-size: 0.75rem; color: var(--dl-muted); }
+.dl-impact__label {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    color: var(--dl-muted);
+}
 
 /* Video */
 .dl-video__stage { position: relative; }
@@ -909,7 +940,7 @@
 .dl-video__modal-frame {
     position: relative;
     z-index: 1;
-    width: min(960px, 100%);
+    width: 100%;
     aspect-ratio: 16 / 9;
     border-radius: 1rem;
     overflow: hidden;
@@ -1022,56 +1053,122 @@
 .dl-branch-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.15rem;
 }
 @media (min-width: 768px) { .dl-branch-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .dl-branch-grid { grid-template-columns: repeat(3, 1fr); } }
 .dl-branch-card {
     position: relative;
-    min-height: 15rem;
-    border-radius: var(--dl-radius);
+    min-height: 18rem;
+    border-radius: 1.35rem;
     overflow: hidden;
-    background:
-        linear-gradient(160deg, #2a2a2a, #4a1520),
-        var(--branch-bg, none);
-    background-size: cover;
-    background-position: center;
-    box-shadow: var(--dl-shadow);
+    border: 1px solid #ECECEC;
+    background: #1a1a1a;
+    box-shadow: 0 16px 40px rgba(30, 30, 30, 0.08);
+    transition: transform 0.3s var(--store-ease), box-shadow 0.3s var(--store-ease);
 }
-.dl-branch-card__overlay {
+.dl-branch-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px rgba(30, 30, 30, 0.12);
+}
+.dl-branch-card__map {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(20,20,20,0.25) 0%, rgba(20,20,20,0.78) 100%);
+    overflow: hidden;
+    pointer-events: none;
+}
+.dl-branch-card__map iframe,
+.dl-branch-card__photo {
+    position: absolute;
+    inset: -8%;
+    width: 116%;
+    height: 116%;
+    border: 0;
+    filter: grayscale(0.15) saturate(0.9);
+}
+.dl-branch-card__photo {
+    background-size: cover;
+    background-position: center;
+}
+.dl-branch-card__veil {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(18, 8, 9, 0.2) 0%, rgba(18, 8, 9, 0.45) 42%, rgba(18, 8, 9, 0.88) 100%),
+        linear-gradient(115deg, rgba(161, 29, 31, 0.22), transparent 55%);
 }
 .dl-branch-card__content {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.35rem;
-    height: 100%;
-    min-height: 15rem;
-    padding: 1.35rem 1.25rem;
+    justify-content: space-between;
+    gap: 1.15rem;
+    min-height: 18rem;
+    padding: 1.35rem 1.25rem 1.25rem;
     color: #fff;
+}
+.dl-branch-card__pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.65rem;
+    border-radius: 9999px;
+    color: #fff;
+    background: rgba(161, 29, 31, 0.92);
+    box-shadow: 0 8px 18px rgba(161, 29, 31, 0.35);
 }
 .dl-branch-card__name {
     margin: 0;
     font-family: var(--store-display);
-    font-size: 1.35rem;
-    font-weight: 600;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
 }
 .dl-branch-card__sub,
 .dl-branch-card__address {
-    margin: 0;
-    font-size: 0.8125rem;
-    color: rgba(255,255,255,0.78);
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.8);
 }
 .dl-branch-card__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 0.85rem;
+}
+.dl-branch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.8rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.dl-branch-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    color: #fff;
+}
+.dl-branch-btn--primary {
+    color: #A11D1F;
+    background: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+.dl-branch-btn--primary:hover {
+    color: #7E1517;
+    background: #fff;
 }
 </style>
 @endpush
@@ -1094,6 +1191,75 @@ document.addEventListener('DOMContentLoaded', function () {
         }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
         io.observe(el);
     });
+
+    function parseCountValue(raw) {
+        var text = String(raw || '').trim();
+        var match = text.replace(/,/g, '').match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+        if (!match) {
+            return { prefix: '', number: NaN, suffix: text, decimals: 0 };
+        }
+        var numberPart = match[2];
+        return {
+            prefix: match[1] || '',
+            number: parseFloat(numberPart),
+            suffix: match[3] || '',
+            decimals: numberPart.indexOf('.') >= 0 ? numberPart.split('.')[1].length : 0
+        };
+    }
+
+    function animateCount(el) {
+        if (el.dataset.counted === '1') return;
+        var parsed = parseCountValue(el.getAttribute('data-count'));
+        if (!isFinite(parsed.number)) {
+            el.textContent = el.getAttribute('data-count') || '';
+            el.dataset.counted = '1';
+            return;
+        }
+
+        el.dataset.counted = '1';
+        var duration = 1400;
+        var start = null;
+        var from = 0;
+        var to = parsed.number;
+
+        function frame(ts) {
+            if (start === null) start = ts;
+            var progress = Math.min((ts - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var current = from + (to - from) * eased;
+            var display = parsed.decimals > 0
+                ? current.toFixed(parsed.decimals)
+                : Math.round(current).toLocaleString('en-US');
+            el.textContent = parsed.prefix + display + parsed.suffix;
+            if (progress < 1) {
+                requestAnimationFrame(frame);
+            } else {
+                var finalNum = parsed.decimals > 0
+                    ? to.toFixed(parsed.decimals)
+                    : Math.round(to).toLocaleString('en-US');
+                el.textContent = parsed.prefix + finalNum + parsed.suffix;
+            }
+        }
+        requestAnimationFrame(frame);
+    }
+
+    var countersRoot = document.querySelector('[data-impact-counters]');
+    if (countersRoot) {
+        var counterEls = countersRoot.querySelectorAll('[data-count]');
+        if (!('IntersectionObserver' in window)) {
+            counterEls.forEach(animateCount);
+        } else {
+            var counterIo = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        animateCount(entry.target);
+                        counterIo.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.35 });
+            counterEls.forEach(function (el) { counterIo.observe(el); });
+        }
+    }
 
     var openBtn = document.querySelector('[data-video-open]');
     var modal = document.querySelector('[data-video-modal]');

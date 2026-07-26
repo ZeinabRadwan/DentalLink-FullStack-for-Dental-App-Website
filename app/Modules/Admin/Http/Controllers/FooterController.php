@@ -137,7 +137,7 @@ class FooterController extends BaseAdminController
         ];
 
         if ($section === FooterLink::SECTION_SOCIAL) {
-            $rules['platform'] = ['required', 'string', 'in:linkedin,instagram,x'];
+            $rules['platform'] = ['required', 'string', 'in:linkedin,instagram,facebook,x'];
         } else {
             $rules['platform'] = ['nullable', 'string', 'max:30'];
         }

@@ -21,6 +21,8 @@ class FooterLink extends Model
 
     public const PLATFORM_INSTAGRAM = 'instagram';
 
+    public const PLATFORM_FACEBOOK = 'facebook';
+
     public const PLATFORM_X = 'x';
 
     protected $fillable = [
@@ -88,8 +90,9 @@ class FooterLink extends Model
     public static function platformLabels(): array
     {
         return [
-            self::PLATFORM_LINKEDIN => 'LinkedIn',
+            self::PLATFORM_FACEBOOK => 'Facebook',
             self::PLATFORM_INSTAGRAM => 'Instagram',
+            self::PLATFORM_LINKEDIN => 'LinkedIn',
             self::PLATFORM_X => 'X (Twitter)',
         ];
     }

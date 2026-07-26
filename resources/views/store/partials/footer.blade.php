@@ -1,124 +1,158 @@
 @php
     $footerSettings = $footerSettings ?? \App\Models\FooterSetting::current();
-    $footerSupportLinks = $footerSupportLinks ?? collect();
-    $footerExploreLinks = $footerExploreLinks ?? collect();
     $footerSocialLinks = $footerSocialLinks ?? collect();
+
+    $footerQuote = $footerSettings->quote ?: 'Perfectly in Sync';
+    $footerPhoneDisplay = '+20 122 880 6554';
+    $footerPhoneTel = '+201228806554';
+    $footerWhatsappDisplay = '+20 122 267 4461';
+    $footerWhatsappLink = '201222674461';
+    $footerEmail = 'info@dentallink.co';
+
+    $termsUrl = route('terms');
+    $privacyUrl = $termsUrl.'#privacy';
+
+    $productLinks = [
+        ['label' => __('Products'), 'url' => route('products.index')],
+        ['label' => __('Brands'), 'url' => route('partners.index')],
+        ['label' => __('Offers'), 'url' => route('offers.index')],
+        ['label' => __('Events'), 'url' => route('events.index')],
+        ['label' => __('Branches'), 'url' => route('branches.index')],
+    ];
+
+    $paymentMethods = [
+        ['label' => 'Visa', 'src' => asset('images/payments/visa.jpg')],
+        ['label' => 'Mastercard', 'src' => asset('images/payments/mastercard.svg')],
+        ['label' => 'InstaPay', 'src' => asset('images/payments/instapay.jpg')],
+        ['label' => 'Vodafone Cash', 'src' => asset('images/payments/wallet.png')],
+    ];
+
+    $socialFallbacks = collect([
+        (object) ['label' => 'Facebook', 'url' => 'https://www.facebook.com/profile.php?id=100063981372870', 'platform' => 'facebook'],
+        (object) ['label' => 'Instagram', 'url' => 'https://www.instagram.com/dental_liink/', 'platform' => 'instagram'],
+    ]);
+
+    $socialItems = $footerSocialLinks
+        ->filter(fn ($link) => in_array($link->platform, ['facebook', 'instagram'], true))
+        ->values();
+
+    if ($socialItems->isEmpty()) {
+        $socialItems = $socialFallbacks;
+    }
 @endphp
 
-<footer class="store-footer">
-    <div class="store-footer-shell">
-        <div class="store-footer-panel">
-            <span class="store-footer-panel__shine" aria-hidden="true"></span>
-            <div class="store-footer-inner">
-                <div class="store-footer-brand">
-                    <a href="{{ route('home') }}" class="store-footer-logo-link">
-                        <img src="{{ asset('images/logo.png') }}" alt="{{ config('app.name') }}" class="store-footer-logo">
-                    </a>
-                    @if ($footerSettings->quote)
-                        <p class="store-footer-quote">“{{ $footerSettings->quote }}”</p>
-                    @endif
-                    @if ($footerSettings->tagline)
-                        <p class="store-footer-tagline">{{ $footerSettings->tagline }}</p>
-                    @endif
-                </div>
-
-                <div class="store-footer-grid">
-                    <div class="store-footer-col">
-                        <h3 class="store-footer-heading">{{ __('Contact Information') }}</h3>
-                        <ul class="store-footer-list">
-                            @if ($footerSettings->phone)
-                                <li>
-                                    <span class="store-footer-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                    </span>
-                                    <a href="tel:{{ preg_replace('/\s+/', '', $footerSettings->phone) }}">{{ $footerSettings->phone }}</a>
-                                </li>
-                            @endif
-                            @if ($footerSettings->email)
-                                <li>
-                                    <span class="store-footer-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                                    </span>
-                                    <a href="mailto:{{ $footerSettings->email }}">{{ $footerSettings->email }}</a>
-                                </li>
-                            @endif
-                            @if ($footerSettings->address)
-                                <li>
-                                    <span class="store-footer-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                    </span>
-                                    <span>{{ $footerSettings->address }}</span>
-                                </li>
-                            @endif
-                        </ul>
-                    </div>
-
-                    @if ($footerSupportLinks->isNotEmpty())
-                        <div class="store-footer-col">
-                            <h3 class="store-footer-heading">{{ __('Customer Support') }}</h3>
-                            <ul class="store-footer-list store-footer-links">
-                                @foreach ($footerSupportLinks as $link)
-                                    <li>
-                                        <a href="{{ $link->resolvedUrl() }}" @class(['store-footer-highlight' => $link->is_highlight])>{{ $link->label }}</a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
-                    @if ($footerExploreLinks->isNotEmpty())
-                        <div class="store-footer-col">
-                            <h3 class="store-footer-heading">{{ __('Explore') }}</h3>
-                            <ul class="store-footer-list store-footer-links">
-                                @foreach ($footerExploreLinks as $link)
-                                    <li><a href="{{ $link->resolvedUrl() }}">{{ $link->label }}</a></li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
-                    @if ($footerSocialLinks->isNotEmpty())
-                        <div class="store-footer-col">
-                            <h3 class="store-footer-heading">{{ __('Network') }}</h3>
-                            <div class="store-footer-network-grid">
-                                @foreach ($footerSocialLinks as $link)
-                                    <a href="{{ $link->resolvedUrl() }}" class="store-footer-network-item" aria-label="{{ $link->label }}" target="_blank" rel="noopener">
-                                        <span class="store-footer-network-icon">
-                                            @include('store.partials.footer-social-icon', ['platform' => $link->platform])
-                                        </span>
-                                        <span class="store-footer-network-label">{{ $link->label }}</span>
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
-
-                    @if ($footerSettings->newsletter_enabled)
-                        <div class="store-footer-col store-footer-newsletter">
-                            <h3 class="store-footer-heading">{{ __('Newsletter Sign-up') }}</h3>
-                            <form class="store-footer-newsletter-form" action="#" method="post" onsubmit="event.preventDefault();">
-                                @csrf
-                                <input type="email" name="email" placeholder="{{ $footerSettings->newsletter_placeholder }}" aria-label="Email address" required class="store-footer-input">
-                                <button type="submit" class="store-footer-subscribe">{{ $footerSettings->subscribe_button_text }}</button>
-                            </form>
-                        </div>
-                    @endif
-                </div>
+<footer class="dl-footer">
+    <div class="dl-footer__inner">
+        <div class="dl-footer__main">
+            <div class="dl-footer__brand">
+                <a href="{{ route('home') }}" class="dl-footer__logo-link">
+                    <img src="{{ asset('images/logo.png') }}" alt="{{ config('app.name') }}" class="dl-footer__logo">
+                </a>
+                <p class="dl-footer__quote">{{ $footerQuote }}.</p>
+                <a href="{{ route('products.index') }}" class="dl-footer__cta">
+                    <span>{{ __('Browse Products') }}</span>
+                    <span aria-hidden="true">→</span>
+                </a>
             </div>
 
-            <div class="store-footer-bottom">
-                <p class="store-footer-copyright">{{ $footerSettings->copyrightLine() }}</p>
-                <div class="store-footer-legal">
-                    @if ($footerSettings->terms_url)
-                        <a href="{{ str_starts_with($footerSettings->terms_url, 'http') || str_starts_with($footerSettings->terms_url, '#') ? $footerSettings->terms_url : url($footerSettings->terms_url) }}">{{ __('Terms & Conditions') }}</a>
-                    @endif
-                    @if ($footerSettings->terms_url && $footerSettings->privacy_url)
-                        <span class="store-footer-divider" aria-hidden="true">·</span>
-                    @endif
-                    @if ($footerSettings->privacy_url)
-                        <a href="{{ str_starts_with($footerSettings->privacy_url, 'http') || str_starts_with($footerSettings->privacy_url, '#') ? $footerSettings->privacy_url : url($footerSettings->privacy_url) }}">{{ __('Privacy Policy') }}</a>
-                    @endif
+            <nav class="dl-footer__nav" aria-label="{{ __('Products') }}">
+                <h3 class="dl-footer__heading">{{ __('Products') }}</h3>
+                <ul class="dl-footer__links">
+                    @foreach ($productLinks as $link)
+                        <li>
+                            <a href="{{ $link['url'] }}">
+                                <span>{{ $link['label'] }}</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </nav>
+
+            <div class="dl-footer__aside">
+                <div class="dl-footer__block">
+                    <h3 class="dl-footer__heading">{{ __('Contact') }}</h3>
+                    <div class="dl-footer__contact" role="list">
+                        <a href="tel:{{ $footerPhoneTel }}" class="dl-footer__contact-btn" role="listitem" aria-label="{{ __('Phone') }}: {{ $footerPhoneDisplay }}" title="{{ $footerPhoneDisplay }}">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h4l1.5 4-2.5 1.5a12 12 0 0 0 5.5 5.5L17.5 11.5 21.5 13v4a2 2 0 0 1-2.2 2A17 17 0 0 1 5 7.2 2 2 0 0 1 7 3z"/></svg>
+                        </a>
+                        <a href="https://wa.me/{{ $footerWhatsappLink }}" class="dl-footer__contact-btn" role="listitem" aria-label="WhatsApp: {{ $footerWhatsappDisplay }}" title="{{ $footerWhatsappDisplay }}" target="_blank" rel="noopener noreferrer">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        </a>
+                        <a href="mailto:{{ $footerEmail }}" class="dl-footer__contact-btn" role="listitem" aria-label="{{ __('Email') }}: {{ $footerEmail }}" title="{{ $footerEmail }}">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                        </a>
+                        @foreach ($socialItems as $link)
+                            @php
+                                $socialUrl = method_exists($link, 'resolvedUrl') ? $link->resolvedUrl() : ($link->url ?? '#');
+                            @endphp
+                            <a href="{{ $socialUrl }}" class="dl-footer__contact-btn" role="listitem" aria-label="{{ $link->label }}" title="{{ $link->label }}" target="_blank" rel="noopener noreferrer">
+                                @include('store.partials.footer-social-icon', ['platform' => $link->platform ?? 'facebook'])
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
+
+                <div class="dl-footer__block">
+                    <h3 class="dl-footer__heading">{{ __('We Accept') }}</h3>
+                    <div class="dl-footer__pay-card" aria-label="{{ __('Payment methods') }}">
+                        @foreach ($paymentMethods as $method)
+                            <span class="dl-footer__pay" title="{{ $method['label'] }}">
+                                <img src="{{ $method['src'] }}" alt="{{ $method['label'] }}" loading="lazy">
+                            </span>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dl-footer__newsletter" id="newsletter">
+            <div class="dl-footer__newsletter-copy">
+                <p class="dl-footer__newsletter-eyebrow">{{ __('Newsletter') }}</p>
+                <h3>{{ __('Stay Updated') }}</h3>
+                <p>{{ __('Receive product launches, exclusive offers and events.') }}</p>
+            </div>
+            <div class="dl-footer__newsletter-panel">
+                <form
+                    class="dl-footer__newsletter-form"
+                    action="{{ route('newsletter.store') }}"
+                    method="post"
+                    data-newsletter-form
+                >
+                    @csrf
+                    <label class="sr-only" for="dl-footer-email">{{ __('Enter your email address') }}</label>
+                    <div class="dl-footer__newsletter-field">
+                        <span class="dl-footer__newsletter-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                        </span>
+                        <input
+                            id="dl-footer-email"
+                            type="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            placeholder="{{ __('Enter your email address') }}"
+                            required
+                            autocomplete="email"
+                            @if (session('newsletter_status')) disabled @endif
+                        >
+                    </div>
+                    <button type="submit" @if (session('newsletter_status')) disabled @endif>{{ __('Subscribe') }}</button>
+                </form>
+                <p class="dl-footer__newsletter-status{{ session('newsletter_status') ? ' is-visible' : '' }}" data-newsletter-status role="status" @if (! session('newsletter_status')) hidden @endif>
+                    {{ session('newsletter_status') }}
+                </p>
+                <p class="dl-footer__newsletter-error{{ $errors->has('email') ? ' is-visible' : '' }}" data-newsletter-error role="alert" @if (! $errors->has('email')) hidden @endif>
+                    {{ $errors->first('email') }}
+                </p>
+            </div>
+        </div>
+
+        <div class="dl-footer__bottom">
+            <p class="dl-footer__copy">© {{ date('Y') }} Dental Link</p>
+            <div class="dl-footer__legal">
+                <a href="{{ $privacyUrl }}">{{ __('Privacy Policy') }}</a>
+                <a href="{{ $termsUrl }}">{{ __('Terms') }}</a>
+                <a href="{{ $termsUrl }}">{{ __('Cookies') }}</a>
             </div>
         </div>
     </div>

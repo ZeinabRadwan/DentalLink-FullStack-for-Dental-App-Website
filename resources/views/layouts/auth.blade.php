@@ -98,7 +98,6 @@
         }
         .auth-hero__title {
             margin: 0;
-            max-width: 12ch;
             font-family: var(--auth-display);
             font-size: clamp(2.6rem, 4.4vw, 3.75rem);
             font-weight: 700;
@@ -108,7 +107,6 @@
         }
         .auth-hero__text {
             margin: 1.15rem 0 0;
-            max-width: 28rem;
             font-size: 1.02rem;
             line-height: 1.7;
             color: rgba(255, 255, 255, 0.8);
@@ -188,7 +186,7 @@
         .auth-card {
             position: relative;
             z-index: 1;
-            width: min(440px, 100%);
+            width: 100%;
             padding: 2.15rem 1.5rem 1.75rem;
             border-radius: 28px;
             background: linear-gradient(165deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.82));

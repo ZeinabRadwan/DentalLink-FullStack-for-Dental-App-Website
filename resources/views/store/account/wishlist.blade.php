@@ -1,13 +1,26 @@
 @extends('store.layouts.app')
 
 @section('content')
-    <h1 class="text-2xl font-bold text-slate-800 mb-4">Wishlist</h1>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        @forelse($products as $p)
+<x-account-shell
+    :title="__('Wishlist')"
+    :subtitle="__('Products you saved for later purchasing.')"
+    aria-labelledby="dl-wishlist-heading"
+>
+    <div class="dl-account__panel-head">
+        <h2 id="dl-wishlist-heading">{{ __('Wishlist') }}</h2>
+        <p>{{ __('Items saved to your wishlist.') }}</p>
+    </div>
+
+    <div class="dl-account__product-grid">
+        @forelse ($products as $p)
             @include('store.partials.product-card', ['product' => $p])
         @empty
-            <p class="col-span-full text-slate-500">Your wishlist is empty.</p>
+            <p class="dl-account__empty">{{ __('Your wishlist is empty.') }}</p>
         @endforelse
     </div>
-    <div class="mt-4">{{ $products->links() }}</div>
+
+    @if ($products->hasPages())
+        <div class="dl-account__pager">{{ $products->links() }}</div>
+    @endif
+</x-account-shell>
 @endsection

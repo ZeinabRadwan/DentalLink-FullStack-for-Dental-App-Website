@@ -5,6 +5,10 @@ use App\Http\Controllers\Store\AccountController;
 use App\Http\Controllers\Store\CartController;
 use App\Http\Controllers\Store\CheckoutController;
 use App\Http\Controllers\Store\HomeController;
+use App\Http\Controllers\Store\BranchesController;
+use App\Http\Controllers\Store\EventsController;
+use App\Http\Controllers\Store\LegalController;
+use App\Http\Controllers\Store\NewsletterController;
 use App\Http\Controllers\Store\PartnerController as StorePartnerController;
 use App\Http\Controllers\Store\OffersController;
 use App\Http\Controllers\Store\ProductController as StoreProductController;
@@ -26,6 +30,12 @@ Route::get('/products/{product}', [StoreProductController::class, 'show'])->name
 
 Route::get('/offers', [OffersController::class, 'index'])->name('offers.index');
 Route::get('/partners', [StorePartnerController::class, 'index'])->name('partners.index');
+Route::get('/events', [EventsController::class, 'index'])->name('events.index');
+Route::get('/branches', [BranchesController::class, 'index'])->name('branches.index');
+Route::get('/terms', [LegalController::class, 'terms'])->name('terms');
+Route::post('/newsletter', [NewsletterController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('newsletter.store');
 
 Route::middleware('auth')->group(function (): void {
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');

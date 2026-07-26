@@ -100,4 +100,21 @@ class User extends Authenticatable
     {
         return $this->fcm_token;
     }
+
+    public function avatarUrl(): ?string
+    {
+        if (! $this->avatar) {
+            return null;
+        }
+
+        if (str_starts_with($this->avatar, 'http://') || str_starts_with($this->avatar, 'https://')) {
+            return $this->avatar;
+        }
+
+        if (str_starts_with($this->avatar, 'images/')) {
+            return asset($this->avatar);
+        }
+
+        return asset('storage/'.$this->avatar);
+    }
 }

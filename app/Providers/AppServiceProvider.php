@@ -73,7 +73,8 @@ class AppServiceProvider extends ServiceProvider
                     (object) ['label' => 'Products', 'resolvedUrl' => route('products.index'), 'isActiveRoute' => request()->routeIs('products.*')],
                     (object) ['label' => 'Brands', 'resolvedUrl' => route('partners.index'), 'isActiveRoute' => request()->routeIs('partners.*')],
                     (object) ['label' => 'Offers', 'resolvedUrl' => route('offers.index'), 'isActiveRoute' => request()->routeIs('offers.*')],
-                    (object) ['label' => 'Events', 'resolvedUrl' => url('/#events'), 'isActiveRoute' => false],
+                    (object) ['label' => 'Events', 'resolvedUrl' => route('events.index'), 'isActiveRoute' => request()->routeIs('events.*')],
+                    (object) ['label' => 'Branches', 'resolvedUrl' => route('branches.index'), 'isActiveRoute' => request()->routeIs('branches.*')],
                     (object) ['label' => 'Reviews', 'resolvedUrl' => url('/#reviews'), 'isActiveRoute' => false],
                     (object) ['label' => 'About Us', 'resolvedUrl' => url('/#why-dental-link'), 'isActiveRoute' => false],
                 ]);
